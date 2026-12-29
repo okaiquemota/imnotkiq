@@ -7,6 +7,7 @@ Site do [@imnotkiq](https://www.instagram.com/imnotkiq/), fotografia automotiva.
 Tudo fica em `public/assets/js/eventos.js`:
 
 - **Fotos do carrossel:** arquivo, descrição, título (o piloto; sem ele, o carro), carro e evento. A foto precisa estar em `public/fotos/`.
+- **Já fotografei:** a lista `PILOTOS`, em ordem alfabética: nome, carro, foto que abre no clique e o que aparece nela. Só entra nome confirmado (porta do carro, marcação ou lista oficial do evento).
 - **Abertura:** as fotos das esteiras ficam em `public/fotos/abertura/` e a ordem, na lista `FOTOS` de `public/assets/js/abertura.js`.
 - **Eventos:** nome, local e o link da pasta do Google Drive. A pasta precisa estar em "Qualquer pessoa com o link → Leitor". Sem link, o evento aparece como "Fotos em breve".
 

@@ -77,6 +77,8 @@ function junta(f) {
 // Google: dados estruturados, endereço oficial, sitemap com as fotos e robots, tudo a partir de eventos.js
 function google() {
   const w = {}; for (const a of ['eventos', 'ingles']) vm.runInNewContext(readFileSync(join(pub, `assets/js/${a}.js`), 'utf8'), { window: w });
+  // Pilotos com foto que não está na faixa entram também na busca
+  const extras = w.IMNOTKIQ_PILOTOS.map(p => ['fotos/' + p[2] + '.webp', p[3], p[0], p[1], 'Ultimate Drift']).filter(p => !w.IMNOTKIQ_FOTOS.some(f => f[0] === p[0]));
   const f = join(pub, 'index.html'), antes = readFileSync(f, 'utf8'), fim = (h, casa, grafo) => h
     .replace(/<!-- google -->[^]*<!-- \/google -->/, () => '<!-- google --><script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replaceAll('<', '\\u003c') + '</script><!-- /google -->')
     .replace(/(rel="canonical" href=")[^"]*/, '$1' + casa).replace(/(og:url" content=")[^"]*/, '$1' + casa).replace(/(og:image" content=")https?:\/\/[^/]+/, '$1' + SITE).replace(/(hreflang="[^"]+" href=")https?:\/\/[^/]+/g, '$1' + SITE);
@@ -85,8 +87,8 @@ function google() {
   for (const [pt, ing] of INGLES) { if (!en.includes(pt)) throw new Error('Texto sem tradução em montar.mjs, mudou no index.html: ' + pt); en = en.replaceAll(pt, ing); }
   en = en.replace(/(src|srcset|href)="(?=assets\/|fotos\/|site\.webmanifest)/g, '$1="../').replace(/<meta name="claude:search"[^>]*>\n/, '');
   mkdirSync(join(pub, 'en'), { recursive: true }); writeFileSync(join(pub, 'en/index.html'), fim(en, SITE + '/en/', dados(true)));
-  for (const t of w.IMNOTKIQ_FOTOS.map(i => i[1])) if (!w.IMNOTKIQ_EN[t]) console.log('Aviso: descrição sem inglês em ingles.js: ' + t);
-  const fotos = w.IMNOTKIQ_FOTOS.map(i => ({ url: SITE + '/' + i[0] }));
+  for (const t of [...w.IMNOTKIQ_FOTOS, ...extras].map(i => i[1])) if (!w.IMNOTKIQ_EN[t]) console.log('Aviso: descrição sem inglês em ingles.js: ' + t);
+  const fotos = [...w.IMNOTKIQ_FOTOS, ...extras].map(i => ({ url: SITE + '/' + i[0] }));
   const linguas = `<xhtml:link rel="alternate" hreflang="pt-BR" href="${SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="${SITE}/en/"/>`;
   const x = t => t.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
   writeFileSync(join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n<url><loc>${SITE}/</loc>\n${linguas}\n${fotos.map(i => `<image:image><image:loc>${x(i.url)}</image:loc></image:image>`).join('\n')}\n</url>\n<url><loc>${SITE}/en/</loc>\n${linguas}\n</url>\n</urlset>\n`);
@@ -98,6 +100,6 @@ function google() {
     return [
       { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: 'imnotkiq', alternateName: 'imnotkiq, por Kaique Mota', inLanguage: ['pt-BR', 'en'], publisher: { '@id': pessoa['@id'] } }, pessoa,
       { '@type': 'ProfessionalService', '@id': SITE + '/#servico', name: 'imnotkiq', description: ing ? 'Automotive photography: drift, motorcycles and trucks, at events and for brands and teams.' : 'Fotografia automotiva: drift, moto e caminhão, em eventos e pra marcas e equipes.', url: casa, image: SITE + '/assets/img/previa-5.jpg', logo: SITE + '/assets/img/icone-branco-512.png', founder: { '@id': pessoa['@id'] }, address: { '@type': 'PostalAddress', addressLocality: 'Ribeirão Preto', addressRegion: 'SP', addressCountry: 'BR' }, areaServed: [t('Ribeirão Preto, SP'), t('Franca, SP')], sameAs: pessoa.sameAs },
-      ...w.IMNOTKIQ_FOTOS.map(([src, alt, titulo, carro, evento]) => ({ '@type': 'ImageObject', contentUrl: SITE + '/' + src, name: [titulo, t(carro), evento].filter(Boolean).join(', '), caption: t(alt), creator: { '@type': 'Person', name: 'Kaique Mota' }, creditText: 'Kaique Mota (@imnotkiq)', copyrightNotice: '© Kaique Mota', acquireLicensePage: casa + '#parcerias' }))];
+      ...[...w.IMNOTKIQ_FOTOS, ...extras].map(([src, alt, titulo, carro, evento]) => ({ '@type': 'ImageObject', contentUrl: SITE + '/' + src, name: [titulo, t(carro), evento].filter(Boolean).join(', '), caption: t(alt), creator: { '@type': 'Person', name: 'Kaique Mota' }, creditText: 'Kaique Mota (@imnotkiq)', copyrightNotice: '© Kaique Mota', acquireLicensePage: casa + '#parcerias' }))];
   }
 }

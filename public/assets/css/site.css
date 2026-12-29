@@ -87,9 +87,9 @@ h1.vetor{position:relative}h1.vetor>span{visibility:hidden}h1 .regua{width:0;hei
 @media(hover:hover){.linha:hover{background:var(--cor);color:#000}.linha:hover h3{translate:1vw}.linha:hover .estado{color:#000}.linha:hover .tiras canvas{opacity:0}.linha:hover .tiras div{translate:0 -6px}.linha:hover .tiras div:nth-child(2n){translate:0 6px}}
 
 /* Pilotos */
-#nomes{position:relative;padding:clamp(70px,9vw,170px) 0 clamp(40px,6vw,120px)}.pilotos{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,80px);margin:clamp(26px,3vw,56px) var(--l) 0}
-.pilotos button{display:flex;align-items:baseline;justify-content:space-between;gap:1em;white-space:nowrap;width:100%;padding:clamp(12px,1.2vw,22px) 0;text-align:left;border-top:2px solid var(--traco);transition:color .35s}.pilotos b{font-size:clamp(26px,3vw,60px);font-weight:850;font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;line-height:.98}.pilotos span{color:var(--cinza)}
-@media(hover:hover){.pilotos button:hover{color:var(--cor)}}@media(max-width:1100px){.pilotos b{font-size:clamp(20px,2.7vw,30px)}}@media(max-width:800px){.pilotos{grid-template-columns:1fr}.pilotos button{display:grid;gap:4px;padding:15px 0}.pilotos b{font-size:min(8.6vw,58px)}}
+#nomes{position:relative;padding:clamp(70px,9vw,170px) 0 clamp(40px,6vw,120px)}.pilotos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--n,9),auto);grid-auto-flow:column;gap:0 clamp(24px,4vw,80px);margin:clamp(26px,3vw,56px) var(--l) 0}
+.pilotos button{display:flex;align-items:baseline;justify-content:space-between;gap:1em;white-space:nowrap;width:100%;padding:clamp(10px,.95vw,18px) 0;text-align:left;border-top:2px solid var(--traco);transition:color .35s}.pilotos b{font-size:clamp(20px,2.3vw,50px);font-weight:850;font-stretch:125%;text-transform:uppercase;letter-spacing:-.035em;line-height:.98}.pilotos span{color:var(--cinza)}
+@media(hover:hover){.pilotos button:hover{color:var(--cor)}}@media(max-width:1100px){.pilotos button{display:grid;gap:3px}}@media(max-width:800px){.pilotos{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}.pilotos button{padding:11px 0}.pilotos b{font-size:min(6.6vw,44px)}}
 
 /* Final */
 /* Rodapé: a lista sobe como uma cortina e mostra a credencial pendurada (credencial.js) */
