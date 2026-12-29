@@ -1,10 +1,11 @@
 // Site do @imnotkiq na Cloudflare. Edite public/ e publique com:
-// npx wrangler@4 deploy
+// node montar.mjs && node enviar-fotos.mjs && npx wrangler@4 deploy
 {
     "name": "imnotkiq",
     "main": "gerado/worker.js",
     "compatibility_date": "2026-12-01",
     "build": { "command": "node montar.mjs" },
+    "r2_buckets": [{ "binding": "FOTOS", "bucket_name": "imnotkiq-fotos" }],
     "workers_dev": true,
     "preview_urls": true,
     "routes": [
