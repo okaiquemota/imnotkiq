@@ -24,7 +24,7 @@ I.xerox=function(cv,img,w,h,o){
   for(i=0;i<256;i++){var l=Math.min(1,Math.max(0,(i-lo)/(hi-lo||1)));L[i]=o.luz?Math.pow(l,1.35)*1.12*(o.forca||1):1-Math.pow(l,.75)*1.15}
   var t=cor(o.tinta),f=o.papel?cor(o.papel):0,b=o.brilho?cor(o.brilho):0;
   for(y=0,i=0;y<h;y++){var m=o.some?o.some(y/h):1,m2=(o.some2?o.some2(y/h):1)/255,r1=de(),r2=de(),r3=de();for(x=0;x<w;x++,i++){
-    l=L[g[i]];var u=l*m>R[r1+x]*.94+.05?b&&l>R[r2+x]*.45+.62?b:t:f;P[i]=o.recorte&&p[i*4+3]*m2<=R[r3+x]*.98+.01?0:u}}
+    l=L[g[i]];var u=l*m>R[r1+x]*.94+.05?b&&l>R[r2+x]*.45+.62?b:t:f;P[i]=o.recorte&&p[i*4+3]*(o.beira?m2*o.beira(x/w,y/h):m2)<=R[r3+x]*.98+.01?0:u}}
   c.putImageData(d,0,0)};
 
 /* Máscara de grão com W por H pontos. dens(y) diz quanta tinta fica em cada altura */

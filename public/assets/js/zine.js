@@ -18,7 +18,9 @@ function encher(){
 
 /* Retrato: Kaique impresso em grão */
 var ret=q('.retrato'),eu=ret.querySelector('.eu'),ecv=document.createElement('canvas');ecv.className='grao';ecv.setAttribute('aria-hidden','true');eu.after(ecv);
-function retrata(){if(!eu.naturalWidth)return;var w=I.pontos(ret.clientWidth),h=I.pontos(ret.clientHeight);I.encaixa(ecv,w,h);I.xerox(ecv,eu,w,h,{luz:true,recorte:true,tinta:SUJO,papel:PRETO,some:function(y){return y<.55?1:1-.72*lim((y-.55)/.25)},some2:function(y){return y<.84?1:1-lim((y-.84)/.15)}});ret.classList.add('impresso')}
+/* A foto original corta o braço na borda esquerda. Quando essa borda aparece na tela, o braço se desfaz em grão antes dela */
+function beira(x,y){var a=lim((y-.55)/.25);a=a*a*(3-2*a)*.17;if(x>=a)return 1;var v=x/a;return Math.pow(v,1.6)*(3-2*v)/(3-2*v+(1-v)*.6)}
+function retrata(){if(!eu.naturalWidth)return;var solta=ret.getBoundingClientRect().left>2;var w=I.pontos(ret.clientWidth),h=I.pontos(ret.clientHeight);I.encaixa(ecv,w,h);I.xerox(ecv,eu,w,h,{luz:true,recorte:true,tinta:SUJO,papel:PRETO,some:function(y){return y<.55?1:1-.72*lim((y-.55)/.25)},some2:function(y){return y<.84?1:1-lim((y-.84)/.15)},beira:solta?beira:null});ret.classList.add('impresso')}
 if(eu.complete&&eu.naturalWidth)retrata();else eu.addEventListener('load',retrata);
 function encosta(){ret.style.marginBottom='';var h=q('#fotos .titulo h2').getBoundingClientRect(),b=q('.frase').getBoundingClientRect();ret.style.marginBottom=-(h.top-b.bottom+Math.min(h.height*.6,ret.offsetHeight*.2))+'px'}
 /* Linhas: fumaça desenhada em linhas de grão. Contornam o retrato na frase e correm soltas nos eventos */
