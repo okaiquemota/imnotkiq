@@ -1,32 +1,51 @@
 # imnotkiq
 
-Site dos drives do [@imnotkiq](https://www.instagram.com/imnotkiq/): as fotos de cada evento, no Google Drive.
+Site do [@imnotkiq](https://www.instagram.com/imnotkiq/), fotografia automotiva. Fica na Cloudflare: https://imnotkiq.okaiquemota.workers.dev
 
-Irmão do site pessoal ([kaique.v2](https://github.com/okaiquemota/kaique.v2)): o nome no topo, a capa do último evento no meio com a assinatura por cima e um link por evento embaixo, direto pro drive.
+## Mudar fotos e eventos
 
-## Adicionar um evento
+Tudo fica em `public/assets/js/eventos.js`:
 
-1. Põe uma foto do evento na pasta `fotos/` (em pé, 4:5). Ela entra em preto e branco sozinha.
-2. Abre `assets/js/eventos.js` e adiciona o evento **no topo da lista**: nome, link da pasta do drive e a capa.
+- **Fotos do carrossel:** arquivo, descrição, título (o piloto; sem ele, o carro), carro e evento. A foto precisa estar em `public/fotos/`.
+- **Eventos:** nome, local e o link da pasta do Google Drive. A pasta precisa estar em "Qualquer pessoa com o link → Leitor". Sem link, o evento aparece como "Fotos em breve".
 
-O primeiro da lista vira a foto do site. O link do drive precisa estar em "Qualquer pessoa com o link → Leitor"; enquanto o `drive` estiver vazio, o evento aparece em cinza com "em breve".
+## Rodar no computador
+
+```
+python3 -m http.server 8000 -d public
+```
+
+## Publicar
+
+```
+npx wrangler@4 deploy
+```
+
+Antes de publicar, o `montar.mjs` roda sozinho. Ele junta tudo de `public/` em um arquivo só e gera os dados do Google (dados estruturados, `sitemap.xml` e `robots.txt`). O endereço oficial do site fica na constante `SITE`, no começo dele.
+
+O plano grátis da Cloudflare aceita até 3 MB compactados, contando as fotos.
 
 ## Estrutura
 
 ```
 .
-├── index.html
-├── fotos/                 uma capa por evento
-└── assets/
-    ├── css/site.css       visual e responsivo
-    ├── img/               assinatura (png e svg)
-    └── js/
-        ├── eventos.js     lista de eventos (é aqui que você mexe)
-        └── site.js        monta a capa e os links
+├── index.html             leva o endereço antigo do GitHub Pages pro site novo
+├── montar.mjs             prepara o site pra Cloudflare
+├── wrangler.jsonc         configuração da Cloudflare
+└── public/
+    ├── index.html
+    ├── fotos/
+    └── assets/
+        ├── css/site.css
+        ├── img/           assinatura, estrela e ícones
+        └── js/
+            ├── eventos.js fotos e eventos (é aqui que você mexe)
+            ├── site.js    monta a página
+            ├── grao.js    o grão, usado por todos os efeitos
+            ├── roda.js    carrossel em roda
+            ├── cenas.js   rolagem, janela do nome e faixas
+            ├── zine.js    impressões, linhas e final
+            └── galeria.js carrossel simples, pra quem desliga animações
 ```
 
-Não tem build nem dependência: é HTML, CSS e JavaScript puros. Pra rodar no computador: `python3 -m http.server 8000`.
-
-## Publicar
-
-Em **Settings → Pages**, escolhe a branch `main` e a pasta `/ (root)`. O site fica em https://okaiquemota.github.io/imnotkiq/
+A rolagem suave usa o [Lenis](https://github.com/darkroomengineering/lenis) (licença MIT) e a fonte é a [Mona Sans](https://github.com/github/mona-sans) (licença OFL).

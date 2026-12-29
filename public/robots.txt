@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://imnotkiq.okaiquemota.workers.dev/sitemap.xml

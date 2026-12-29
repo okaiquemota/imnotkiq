@@ -1,0 +1,14 @@
+// Site do @imnotkiq na Cloudflare. Edite public/ e publique com:
+// npx wrangler@4 deploy
+{
+    "name": "imnotkiq",
+    "main": "gerado/worker.js",
+    "compatibility_date": "2026-12-01",
+    "build": { "command": "node montar.mjs" },
+    "workers_dev": true,
+    "preview_urls": true,
+    "routes": [
+        { "pattern": "imnotkiq.com.br", "custom_domain": true },
+        { "pattern": "www.imnotkiq.com.br", "custom_domain": true }
+    ]
+}
