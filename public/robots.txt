@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://imnotkiq.okaiquemota.workers.dev/sitemap.xml
+Sitemap: https://imnotkiq.com.br/sitemap.xml

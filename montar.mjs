@@ -6,8 +6,8 @@ import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
-// Endereço oficial. Quando o domínio chegar, troque só aqui.
-const SITE = 'https://imnotkiq.okaiquemota.workers.dev';
+// Endereço oficial. Se mudar, troque só aqui.
+const SITE = 'https://imnotkiq.com.br';
 const raiz = dirname(fileURLToPath(import.meta.url)), pub = join(raiz, 'public'), out = join(raiz, 'gerado');
 const tipos = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
 google();
@@ -28,6 +28,7 @@ export default { fetch(req) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Método não permitido', { status: 405, headers: { Allow: 'GET, HEAD' } });
   const url = new URL(req.url), p = url.pathname;
   if (url.hostname !== CASA && REDIRECIONA.includes(url.hostname)) return Response.redirect(SITE + p + url.search, 301);
+  if (url.protocol === 'http:') { url.protocol = 'https:'; return Response.redirect(url.href, 301); }
   if (p === '/index.html') return Response.redirect(url.origin + '/', 301);
   const a = Object.hasOwn(A, p) ? A[p] : null;
   const h = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };

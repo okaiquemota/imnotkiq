@@ -1,6 +1,6 @@
 # imnotkiq
 
-Site do [@imnotkiq](https://www.instagram.com/imnotkiq/), fotografia automotiva. Fica na Cloudflare: https://imnotkiq.okaiquemota.workers.dev
+Site do [@imnotkiq](https://www.instagram.com/imnotkiq/), fotografia automotiva. Fica na Cloudflare: https://imnotkiq.com.br
 
 ## Mudar fotos e eventos
 
