@@ -22,7 +22,7 @@ function estado(){ped=0;fundo();max=faixa.scrollWidth-faixa.clientWidth;var x=fa
   ant.setAttribute('aria-disabled',x<4);prox.setAttribute('aria-disabled',x>max-4);
   barra.style.transform='translateX('+(max?x/max:0)*(100/(faixa.clientWidth/faixa.scrollWidth)-100)+'%)';barra.style.width=faixa.clientWidth/faixa.scrollWidth*100+'%'}
 function ir(i,suave){faixa.scrollTo({left:posDe(Math.max(0,Math.min(itens.length-1,i))),behavior:suave&&!calmo?'smooth':'instant'})}
-function passo(d){var x=faixa.scrollLeft;if(d<0?x<4:x>max-4)return;var i=Math.max(0,Math.min(itens.length-1,atual()+d));ir(i,true);aviso.textContent='Foto '+(i+1)+' de '+itens.length+': '+I.fotos[i][2]}
+function passo(d){var x=faixa.scrollLeft;if(d<0?x<4:x>max-4)return;var i=Math.max(0,Math.min(itens.length-1,atual()+d));ir(i,true);aviso.textContent=I.t('Foto')+' '+(i+1)+' '+I.t('de')+' '+itens.length+': '+I.fotos[i][2]}
 ant.onclick=function(){passo(-1)};prox.onclick=function(){passo(1)};
 faixa.addEventListener('scroll',function(){if(!ped)ped=requestAnimationFrame(estado)},{passive:true});
 new ResizeObserver(estado).observe(faixa);

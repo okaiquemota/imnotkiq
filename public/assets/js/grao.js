@@ -37,11 +37,7 @@ function vars(){
   if(ponto.feito!==I.k+'/'+I.d){ponto.feito=I.k+'/'+I.d;px('--tg',400);px('--tw',900);px('--tp',640);
     im('--grao',I.graos(400,400,function(){return .66}));im('--falha',I.graos(400,400,function(){return .93}));
     /* Poeira de impressão no preto do fundo. Fica atrás das fotos */
-    I.po=folha(640,640,function(d,P){for(var i=0;i<P.length;i++)if(rnd()<.05){var v=rnd();P[i]=(230|224<<8|234<<16|(v*v*v*150)<<24)>>>0}});im('--poeira',url(I.po));
-    /* Dez níveis do mesmo grão: a foto dentro da estrela se desmancha ponto por ponto */
-    var T=240,Q=new Float32Array(T*T).map(rnd);I.niveis=[];for(var k=1;k<=10;k++)I.niveis.push(url(folha(T,T,function(d,P){for(var i=0;i<T*T;i++)P[i]=Q[i]<k/11?4278190080:0})));
-    var guarda=document.getElementById('guarda');if(!guarda){guarda=document.createElement('div');guarda.id='guarda';guarda.setAttribute('aria-hidden','true');document.body.append(guarda)}
-    guarda.style.cssText='position:absolute;width:1px;height:1px;opacity:.01;pointer-events:none;background:'+I.niveis.join();px('--tn',T)}
+    I.po=folha(640,640,function(d,P){for(var i=0;i<P.length;i++)if(rnd()<.05){var v=rnd();P[i]=(230|224<<8|234<<16|(v*v*v*150)<<24)>>>0}});im('--poeira',url(I.po));}
   [['--dh','--desfaz',pe?Math.min(260,H*.2):260,some],['--dj','--desfazj',Math.min(260,H*.3),some],['--nh','--nasce',W*.34,function(y){return some(1-y)}]].forEach(function(z){var n=I.pontos(z[2]);px(z[0],n);if(z[4]!==n)im(z[1],I.graos(900,n,z[3]))})}
 ponto();vars();I.aoMudar(function(){ponto();vars()});
 

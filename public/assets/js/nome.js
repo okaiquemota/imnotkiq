@@ -14,7 +14,7 @@ var p=nome.querySelector('path'),facho=nome.querySelector('#facho'),luz=nome.que
 var REP=[246,244,248],COR=[[255,255,255],[255,255,255],[209,198,224],[132,120,148]];
 function medir(){W=nome.clientWidth;k=W/LARG;base=regua.getBoundingClientRect().bottom-nome.getBoundingClientRect().top;p.setAttribute('transform','translate(0 '+base.toFixed(2)+') scale('+k.toFixed(5)+')')}
 function mola(o,alvo,w,dt){var y=o.x-alvo,t=(o.v+w*y)*dt,e=Math.exp(-w*dt);o.x=alvo+(y+t)*e;o.v=(o.v-w*t)*e}
-var alvoF=0,mx={x:.5,v:0},my={x:0,v:0},forca={x:0,v:0},ax=.5,ay=0,dentro=false,t0=0,ult=0,rid=0,fase=0;
+var alvoF=0,mx={x:.5,v:0},my={x:0,v:0},forca={x:0,v:0},ax=.5,ay=0,dentro=false,t0=0,ult=0,rid=0,fase=document.documentElement.classList.contains('troca')?1:0;if(fase)p.setAttribute('fill','#f6f4f8');
 function quadro(ag){
   rid=0;if(!t0)t0=ag;var dt=ult?Math.min(.05,(ag-ult)/1000):.016,s=(ag-t0)/1000;ult=ag;
   if(!fase){var t=Math.min(1,Math.max(0,(s-.55)/1.7));t=t*t*(3-2*t);facho.setAttribute('gradientTransform','translate('+(-1150+t*(LARG+1500)).toFixed(1)+' 0)');

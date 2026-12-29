@@ -11,7 +11,8 @@ if(mouse&&window.Lenis){var l=I.lenis=new Lenis({lerp:.075,anchors:{offset:0}});
 var frase=q('.frase');
 if(mouse){
   var cx=document.createElement('div');cx.className='rastro';cx.setAttribute('aria-hidden','true');frase.prepend(cx);
-  var pool=I.fotos.map(function(f){var i=new Image();i.src=f[0];i.alt='';cx.append(i);return i}),ux=null,uy=0,n=0,z=1;
+  var nomes=I.fotos.map(function(f){return f[0]});I.eventos.forEach(function(e,k){(e.fotos||[]).forEach(function(f,j){nomes.splice(2+(j*2+k)*3,0,I.raiz+'fotos/'+f+'.webp')})});
+  var pool=nomes.map(function(f){var i=new Image();i.src=f;i.alt='';cx.append(i);return i}),ux=null,uy=0,n=0,z=1;
   frase.addEventListener('pointermove',function(e){if(e.target.closest('.retrato')){ux=null;return}
     var r=frase.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(ux===null){ux=x;uy=y;return}
     var dx=x-ux,dy=y-uy,d=Math.hypot(dx,dy);if(d<innerWidth*.11)return;ux=x;uy=y;
@@ -37,9 +38,9 @@ function medir(){W=pal.clientWidth;H=pal.clientHeight;D=1/I.g;cv.width=I.pontos(
 var tiras=document.createElement('div'),T5=[];tiras.className='repete';tiras.setAttribute('aria-hidden','true');pal.append(tiras);
 /* Cada faixa é uma foto diferente. x e y: onde está o carro na foto, de 0 a 1. Sem cores, a foto sai natural.
    Tela larga: três colunas, que combinam com foto em pé. Tela em pé: cinco faixas deitadas */
-var C=I.cores,TRES=[['pedro-sombra-bmw-e36',.52,.6,[C.claro,C.fundo,C.sujo]],['juninho-truck-caminhao-drift',.53,.5],['bmw-s1000rr-race-100-200',.57,.55,[C.preto,C.roxo]]],
-  CINCO=[['pedro-sombra-bmw-e36',.5,.6,[C.claro,C.fundo,C.sujo]],['bmw-s1000rr-race-100-200',.5,.58,[C.preto,C.roxo]],['juninho-truck-caminhao-drift',.5,.48],['joao-barion-mustang-de-dia',.52,.58,[C.roxo,C.preto,C.claro],1.35],['subaru-impreza-ultimate-drift',.52,.63,[C.fundo,C.sujo],1.15]],FOTO={},vez=0,colunas=false;
-function foto(n,f){var i=FOTO[n];if(!i){i=FOTO[n]=new Image();i.src='fotos/'+n+'.jpg'}if(i.complete&&i.naturalWidth)f(i);else i.addEventListener('load',function(){f(i)},{once:true})}
+var C=I.cores,TRES=[['lucas-hanazono-silvia-s15-noite',.48,.67,[C.claro,C.fundo,C.sujo]],['hayabusa-race-100-200',.55,.62],['bmw-e36-preto-e-branco',.505,.5,[C.sujo,C.preto]]],
+  CINCO=[['lucas-hanazono-silvia-s15-noite',.5,.67,[C.claro,C.fundo,C.sujo]],['bmw-e36-preto-e-branco',.505,.5,[C.sujo,C.preto],1.2],['juninho-truck-caminhao-drift',.5,.48],['hayabusa-race-100-200',.55,.6,[C.roxo,C.preto,C.claro]],['valentina-piaz-nissan-370z',.55,.67,[C.fundo,C.sujo],1.15]],FOTO={},vez=0,colunas=false;
+function foto(n,f){var i=FOTO[n];if(!i){i=FOTO[n]=new Image();i.src=I.raiz+'fotos/'+n+'.webp'}if(i.complete&&i.naturalWidth)f(i);else i.addEventListener('load',function(){f(i)},{once:true})}
 function imprime(){
   if(!W)return;colunas=W/H>1.3;var K=colunas?TRES:CINCO,n=K.length,lw=colunas?Math.ceil(W/n):W,lh=colunas?H:Math.ceil(H/n),w=I.pontos(lw),l=I.pontos(lh),meio=n>>1,minha=++vez;tiras.replaceChildren();
   T5=K.map(function(k,i){var d=document.createElement('div'),t=document.createElement('canvas');d.style.cssText='left:'+(colunas?i*W/n:0)+'px;top:'+(colunas?0:i*H/n)+'px;width:'+lw+'px;height:'+lh+'px';I.encaixa(t,w,l);d.append(t);tiras.append(d);
@@ -54,10 +55,10 @@ function desenha(){
   if(!vis){rs=null;return}var alvo=-sec.getBoundingClientRect().top;if(rs===null)rs=alvo;rs+=(alvo-rs)*.16;if(Math.abs(alvo-rs)<.4)rs=alvo;else if(!rq)rq=requestAnimationFrame(function(){rq=0;desenha()});
   var rol=rs,p=lim(rol/(H*1.3)),pt=lim((rol-H*1.24)/(H*.5));if(p+pt===ult)return;ult=p+pt;empilha(pt);
   var g=lim((p-.12)/.72),s=Math.exp(Math.log(Math.hypot(W,H)/(L.k*150))*Math.pow(g,1.7)),f=lim(g*1.5);
-  f=f*f*(3-2*f);var es=1-suave(lim(p/.55)),pe=W/H<1.05,sc=pe?1+es*1.45:1.3-.3*lim(p/.9),tx=0,ty=pe?0:.2*H*es;
-  /* em pé, as letras começam em cima da fumaça, que é clara, e a foto vai se afastando até mostrar os carros */
-  if(pe){var dw=Math.max(W,H*.8),dh=Math.max(H,W/.8);tx=-sc*es*.15*dw;ty=-sc*es*(.52*dh-(dh-H)*.6-H/2)}
-  img.style.filter=es>.01?'brightness('+(1+es*(pe?.2:.45)).toFixed(3)+')':'';img.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+sc.toFixed(4)+')';cv.style.visibility=g>=1?'hidden':'';
+  f=f*f*(3-2*f);var es=1-suave(lim(p/.55)),pe=W/H<1.05,sc=pe?1+es*1.45:1.3-.3*lim(p/.9),tx=pe?0:-.14*W*es,ty=pe?0:.28*H*es;
+  /* em pé, as letras começam em cima da fumaça, que é clara, e a foto vai se afastando até mostrar o carro */
+  if(pe){tx=es*(sc-1)*W*.47;ty=es*(sc-1)*H*.06}
+  img.style.filter=es>.01?'brightness('+(1+es*(pe?-.05:.14)).toFixed(3)+')':'';img.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+sc.toFixed(4)+')';cv.style.visibility=g>=1?'hidden':'';
   if(g>=1)return;
   c.setTransform(D,0,0,D,0,0);c.globalCompositeOperation='source-over';c.fillStyle='#070609';c.fillRect(0,0,W,H);if(fundo){c.setTransform(1,0,0,1,0,0);c.fillStyle=fundo;c.fillRect(0,0,cv.width,cv.height)}
   c.globalCompositeOperation='destination-out';c.fillStyle='#000';var ax=L.ax*(1-f),ay=L.ay*(1-f);

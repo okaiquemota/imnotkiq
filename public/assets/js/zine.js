@@ -12,8 +12,10 @@ function encher(){
     var sp=[].slice.call(h.children),duas=W/innerHeight<1.05;h.style.fontSize='100px';sp.forEach(function(x){x.style.fontSize=''});
     h.classList.toggle('duas',duas);if(duas)sp.forEach(function(x){x.style.fontSize=100*W*1.02/x.offsetWidth+'px'});else{var u=sp[sp.length-1];h.style.fontSize=100*W*1.015/(u.offsetLeft+u.offsetWidth-sp[0].offsetLeft)+'px'}
     sp.forEach(function(x){tinta(x,.7,.35)})});
-  todos('.linha h3').forEach(function(e){tinta(e,.72,.4)});var cf2=q('.contato h2'),lc=cf2.clientWidth;if(!cf2.querySelector('span'))cf2.innerHTML=cf2.innerHTML.split(/<br\s*\/?>/i).map(function(x){return '<span>'+x+'</span>'}).join(' ');
-  var pt=[].slice.call(cf2.children),emp=W/innerHeight<1.05;cf2.classList.toggle('duas',emp);cf2.style.fontSize='100px';pt.forEach(function(x){x.style.fontSize=''});if(emp)pt.forEach(function(x){var t=100*lc/x.offsetWidth;x.style.fontSize=t+'px';x.style.fontSize=t*lc/x.offsetWidth+'px'});else cf2.style.fontSize=100*lc/(pt[1].offsetLeft+pt[1].offsetWidth-pt[0].offsetLeft)+'px';pt.forEach(function(x){tinta(x,.7,.35)});
+  todos('.linha h3').forEach(function(e){tinta(e,.72,.4)});
+  /* Convite do rodapé: a linha mais comprida ocupa a coluna inteira */
+  var cv=q('.convite h2');if(!cv.querySelector('span'))cv.innerHTML=cv.innerHTML.split(/<br\s*\/?>/i).map(function(x){return '<span>'+x+'</span>'}).join(' ');
+  var pt=[].slice.call(cv.children);cv.style.fontSize='100px';cv.style.fontSize=Math.min(innerHeight*(W>innerHeight?.26:.2),100*cv.clientWidth/Math.max.apply(0,pt.map(function(x){return x.offsetWidth})))+'px';pt.forEach(function(x){tinta(x,.7,.35)});
   var sn=q('.nomesvg');if(sn)tinta(sn,.66,.5);encosta()}
 
 /* Retrato: Kaique impresso em grão */
@@ -64,21 +66,7 @@ var tiras=todos('.tiras div');
 tiras.forEach(function(d,i){var im=d.firstElementChild,f=function(){var c=d.querySelector('canvas')||document.createElement('canvas'),w=I.pontos(d.clientWidth),h=I.pontos(d.clientHeight);c.setAttribute('aria-hidden','true');I.encaixa(c,w,h);I.xerox(c,im,w,h,{luz:true,tinta:i%3===1?I.cores.claro:SUJO,papel:i%3===1?FUNDO:PRETO});d.append(c)};d.refaz=f;if(im.complete&&im.naturalWidth)f();else im.addEventListener('load',f,{once:true})});
 if(matchMedia('(hover: none)').matches){var it=new IntersectionObserver(function(v){v.forEach(function(x){x.target.classList.toggle('viva',x.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});tiras.forEach(function(d){it.observe(d)})}
 
-/* Final: o carro inteiro impresso no roxo, e a tinta fecha embaixo pro nome entrar, como na abertura */
-var ct=q('#contato'),cf=document.createElement('canvas'),im=new Image();cf.className='lambe';cf.setAttribute('aria-hidden','true');ct.prepend(cf);
-/* onde está o carro na foto: centro e tamanho, de 0 a 1 */
-var CARRO={x:.475,y:.638,w:.72,h:.25};
-function imprime(){if(!im.naturalWidth||!ct.clientWidth)return;var W=ct.clientWidth,H=ct.clientHeight,topo=ct.querySelector('h2').getBoundingClientRect().top-ct.getBoundingClientRect().top,w=I.pontos(W),l=I.pontos(H),g=I.g;
-  var nw=im.naturalWidth,nh=im.naturalHeight,s=Math.min(topo*.8/(CARRO.h*nh),W*.97/(CARRO.w*nw))/g,fw=nw*s,fh=nh*s,x=w/2-CARRO.x*fw,y=topo/g*(W>H?.53:.6)-CARRO.y*fh,m=document.createElement('canvas');
-  if(fw>=w)x=Math.min(0,Math.max(w-fw,x));m.width=w;m.height=l;var c=m.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,w,l);c.drawImage(im,x,y,fw,fh);
-  function some(x0,y0,x1,y1,a,b,cor){var z=c.createLinearGradient(x0,y0,x1,y1);z.addColorStop(0,'rgba('+cor+','+a+')');z.addColorStop(1,'rgba('+cor+','+b+')');c.fillStyle=z;c.fillRect(Math.min(x0,x1),Math.min(y0,y1),Math.abs(x1-x0)||w,Math.abs(y1-y0)||l)}
-  if(x>0){some(x-1,0,x+fw*.16,0,1,0,'255,255,255');some(x+fw+1,0,x+fw*.84,0,1,0,'255,255,255')}
-  some(0,Math.max(-1,y-1),0,Math.max(0,y)+topo/g*.3,1,0,'255,255,255');
-  var fim=topo/g,ini=fim*.8;some(0,ini,0,fim,0,1,'0,0,0');c.fillStyle='#000';c.fillRect(0,fim-1,w,l);
-  I.encaixa(cf,w,l);I.xerox(cf,m,w,l,{tinta:PRETO,papel:null,tons:[18,205]})}
-im.onload=imprime;im.src='fotos/gui-castagna-bmw-m2.jpg';
-
-function refaz(){encher();imprime();telas.forEach(function(f){f()})}
+function refaz(){encher();telas.forEach(function(f){f()})}
 refaz();if(document.fonts){document.fonts.ready.then(refaz);if(document.fonts.load)document.fonts.load('850 expanded 50px "Mona Sans"','DA').then(refaz,function(){})}
 if(!calmo){var io=new IntersectionObserver(function(v){v.forEach(function(x){if(x.isIntersecting){x.target.classList.add('entrou');io.unobserve(x.target)}})},{rootMargin:'0px 0px -12% 0px'});todos('.titulo,.frase').forEach(function(t){t.classList.add('sobe');io.observe(t)})}
 I.aoMudar(function(){retrata();refaz();tiras.forEach(function(d){if(d.querySelector('canvas'))d.refaz()})});

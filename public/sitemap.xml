@@ -1,19 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>https://imnotkiq.com.br/</loc>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/pedro-sombra-bmw-e36.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/juninho-truck-caminhao-drift.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/joao-barion-mustang.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/bmw-s1000rr-race-100-200.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/lucas-hanazono-silvia-s15.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/bmw-e36-ultimate-drift.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/hayabusa-bmw-m3-race-100-200.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/gui-castagna-bmw-m2.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/subaru-impreza-ultimate-drift.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/juninho-truck-por-do-sol.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/valentina-piaz-nissan-370z.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/pedro-sombra-bmw-e36-curva.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/joao-barion-mustang-de-dia.jpg</image:loc></image:image>
-<image:image><image:loc>https://imnotkiq.com.br/fotos/lucas-hanazono-silvia-s15-traseira.jpg</image:loc></image:image>
+<xhtml:link rel="alternate" hreflang="pt-BR" href="https://imnotkiq.com.br/"/><xhtml:link rel="alternate" hreflang="en" href="https://imnotkiq.com.br/en/"/>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/pedro-sombra-bmw-e36.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/juninho-truck-caminhao-noite.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/joao-barion-mustang-traseira.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/kawasaki-ninja-h2-race-100-200.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/lucas-hanazono-silvia-s15.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/chevrolet-corvette-ultimate-drift.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/porsche-718-boxster-race-100-200.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/valentina-piaz-nissan-370z-aceno.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/bmw-e36-ultimate-drift.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/honda-cb1000r-race-100-200.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/juninho-truck-por-do-sol.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/gui-castagna-bmw-m2-desfile.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/bmw-s1000rr-race-100-200.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/subaru-impreza-ultimate-drift.webp</image:loc></image:image>
+<image:image><image:loc>https://imnotkiq.com.br/fotos/pedro-sombra-bmw-e36-noite.webp</image:loc></image:image>
+</url>
+<url><loc>https://imnotkiq.com.br/en/</loc>
+<xhtml:link rel="alternate" hreflang="pt-BR" href="https://imnotkiq.com.br/"/><xhtml:link rel="alternate" hreflang="en" href="https://imnotkiq.com.br/en/"/>
 </url>
 </urlset>

@@ -12,7 +12,7 @@ leg.innerHTML='<p class="nomef"></p><p class="carrof"></p><p class="evf"></p>';
 sec.append(pista);pista.append(palco);pe.append(leg,sec.querySelector('.setas'));palco.append(faixa,pe,sec.querySelector('.barra'));
 /* Janela de cor: fora do centro, a foto é impressão e só um retângulo em volta do carro fica em cor.
    Ideia das montagens do Instagram de Kaique. Medidas em fração da foto: esquerda, cima, direita, baixo */
-var JAN={'pedro-sombra-bmw-e36':[.06,.42,.96,.77],'juninho-truck-caminhao-drift':[.14,.2,.92,.7],'joao-barion-mustang':[.1,.4,.8,.76],'bmw-s1000rr-race-100-200':[.2,.18,.92,.85],'lucas-hanazono-silvia-s15':[.12,.5,.93,.8],'bmw-e36-ultimate-drift':[.2,.46,.82,.74],'hayabusa-bmw-m3-race-100-200':[.04,.22,.6,.85],'gui-castagna-bmw-m2':[.05,.48,.9,.82],'subaru-impreza-ultimate-drift':[.1,.46,.94,.8],'juninho-truck-por-do-sol':[.18,.16,.88,.88],'valentina-piaz-nissan-370z':[.22,.5,.88,.82],'pedro-sombra-bmw-e36-curva':[.28,.46,.82,.74],'joao-barion-mustang-de-dia':[.22,.44,.84,.72],'lucas-hanazono-silvia-s15-traseira':[.16,.42,.82,.84]};
+var JAN={'pedro-sombra-bmw-e36':[.06,.42,.96,.77],'juninho-truck-caminhao-noite':[.21,.27,.86,.77],'joao-barion-mustang-traseira':[.1,.42,.95,.77],'kawasaki-ninja-h2-race-100-200':[.13,.26,.86,.79],'lucas-hanazono-silvia-s15':[.12,.5,.93,.8],'chevrolet-corvette-ultimate-drift':[.03,.44,.97,.82],'porsche-718-boxster-race-100-200':[.03,.33,.97,.75],'valentina-piaz-nissan-370z-aceno':[.05,.26,.94,.76],'bmw-e36-ultimate-drift':[.2,.46,.82,.74],'honda-cb1000r-race-100-200':[.03,.17,.97,.86],'juninho-truck-por-do-sol':[.18,.16,.88,.88],'gui-castagna-bmw-m2-desfile':[.25,.49,.97,.92],'bmw-s1000rr-race-100-200':[.2,.18,.92,.85],'subaru-impreza-ultimate-drift':[.12,.44,.86,.74],'pedro-sombra-bmw-e36-noite':[.05,.56,.9,.84]};
 var P=itens.map(function(l){var f=document.createElement('i');f.className='foco';l.querySelector('button').append(f);return{l:l,m:l.querySelector('.moldura'),i:l.querySelector('img'),j:JAN[(l.querySelector('img').getAttribute('src').match(/([^/]+)\.\w+$/)||[])[1]]||[.14,.34,.86,.76]}}),W,H,R,cy,ang=[],pos=-.9,vis=false,rid=0,ult=0,ativa=-1,passo=0;
 function medir(){
   W=palco.clientWidth;H=palco.clientHeight;var baixa=H<520,cel=W<801&&!baixa,nomeH=cel?parseFloat(getComputedStyle(leg.firstChild).fontSize)*1.9+96:0,h=cel?Math.min(W*1.06,H-nomeH-84):Math.min(H*(baixa?.62:.69),W*.74/.8),w=h*.8;R=Math.max(W*1.2,h*2.3);
@@ -24,7 +24,7 @@ function alvo(){var t=pista.getBoundingClientRect().top;if(t>0)return -.9*lim(t/
   var v=lim(-t/(passo*(n-1)))*(n-1),b=Math.floor(v),f=v-b;return b+f-Math.sin(f*6.28318)*.1}
 function angDe(p){if(p<0)return p*(ang[1]-ang[0]);var b=Math.min(n-2,Math.floor(p));return ang[b]+(p-b)*(ang[b+1]-ang[b])}
 function janela(j,z){var c=function(v,cheio){return ((cheio+(v-cheio)*z)*100).toFixed(2)+'%'},a=c(j[0],0),b=c(j[1],0),d=c(j[2],1),e=c(j[3],1);return 'polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,'+a+' '+b+','+a+' '+e+','+d+' '+e+','+d+' '+b+','+a+' '+b+')'}
-function mostra(i){if(i===ativa)return;ativa=i;var f=F[i],t=[f[2],f[3],f[4]];[].forEach.call(leg.children,function(e,k){e.textContent=t[k];if(k===2){var o=document.createElement('i');o.textContent=(i+1)+' de '+n;e.append(o)}e.style.animation='none';void e.offsetWidth;e.style.animation=''});
+function mostra(i){if(i===ativa)return;ativa=i;var f=F[i],t=[f[2],f[3],f[4]];[].forEach.call(leg.children,function(e,k){e.textContent=t[k];if(k===2){var o=document.createElement('i');o.textContent=(i+1)+' '+I.t('de')+' '+n;e.append(o)}e.style.animation='none';void e.offsetWidth;e.style.animation=''});
   ant.setAttribute('aria-disabled',i===0);prox.setAttribute('aria-disabled',i===n-1)}
 function pintar(ag){
   rid=0;var q=alvo(),dt=ult?Math.min(6,(ag-ult)/16.7):1,d=q-pos;ult=ag;pos+=d*(1-Math.pow(.88,dt));if(Math.abs(d)<.0008)pos=q;
@@ -38,7 +38,7 @@ function acorda(){if(!rid)rid=requestAnimationFrame(pintar)}
 function ir(i,ja){i=lim(i,0,n-1);var y=pista.getBoundingClientRect().top+scrollY+i*passo+(i?0:1),l=I.lenis;
   if(ja){if(l)l.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'});pos=i;pintar(performance.now())}
   else if(l)l.scrollTo(y,{duration:1.2,force:true});else scrollTo({top:y,behavior:'smooth'})}
-function anda(d){var i=Math.round(lim(alvo(),0,n-1))+d;if(i<0||i>=n)return;ir(i);aviso.textContent='Foto '+(i+1)+' de '+n+': '+F[i][2]}
+function anda(d){var i=Math.round(lim(alvo(),0,n-1))+d;if(i<0||i>=n)return;ir(i);aviso.textContent=I.t('Foto')+' '+(i+1)+' '+I.t('de')+' '+n+': '+F[i][2]}
 ant.onclick=function(){anda(-1)};prox.onclick=function(){anda(1)};
 I.mostrar=function(i){ir(i,true)};
 /* Arrastar de lado, com dedo ou mouse, passa a foto */
@@ -59,7 +59,7 @@ medir();acorda();
 /* Quem está fora do centro vira impressão de xerox; ao chegar no centro, a janela de cor abre até a borda */
 /* As fotos de fora ficam em torno de 87% do tamanho: o canvas desconta isso pro ponto sair igual ao do resto */
 function grava(i){var p=P[i],h=I.pontos(p.h*.87),w=I.pontos(p.w*.87),C=I.cores,k=[[C.sujo,C.preto],[C.claro,C.fundo],[C.roxo,C.preto,C.claro],[C.sujo,C.fundo]][i%4];if(Math.abs(p.x.width-w)<3&&p.gr===I.g)return;p.gr=I.g;I.xerox(p.x,p.i,w,h,{luz:true,forca:.84,tinta:k[0],papel:k[1],brilho:k[2]})}
-function imprimir(i){if(i>=n)return;var p=P[i],feito=function(){var c=document.createElement('canvas');c.className='xerox';c.setAttribute('aria-hidden','true');c.style.visibility='hidden';p.m.append(c);p.x=c;grava(i);acorda();(window.requestIdleCallback||setTimeout)(function(){imprimir(i+1)})};
+function imprimir(i){if(i>=n)return;var p=P[i],feito=function(){var c=document.createElement('canvas');c.className='xerox';c.setAttribute('aria-hidden','true');c.style.visibility='hidden';p.m.append(c);p.x=c;grava(i);acorda();(window.requestIdleCallback||setTimeout)(function(){imprimir(i+1)},{timeout:250})};
   if(p.i.complete&&p.i.naturalWidth)feito();else p.i.addEventListener('load',feito,{once:true})}
 addEventListener('load',function(){setTimeout(function(){imprimir(0)},600)});
 })();
