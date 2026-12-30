@@ -17,6 +17,8 @@ var ys=scrollY,ac=0,quieto=0;addEventListener('scroll',function(){var y=scrollY,
 var partes=[].slice.call(document.querySelectorAll('main section,.fim')),chave='imq-idioma';
 function lugar(){for(var i=partes.length-1;i>0;i--){var r=partes[i].getBoundingClientRect();if(r.top<=1)break}var b=partes[i].getBoundingClientRect();return[i,Math.max(0,-b.top/b.height)]}
 link.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;try{sessionStorage.setItem(chave,JSON.stringify(lugar().concat(e.detail===0)))}catch(x){}});
+/* Clique durante a estrela: o navegador entrega à página, não ao botão que está embaixo; aqui ele chega no botão */
+addEventListener('click',function(e){if(e.target!==raiz||!raiz.classList.contains('virou'))return;[link,document.querySelector('.marca')].forEach(function(a){var r=a.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)a.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1,view:window}))})});
 var volta=null;try{volta=JSON.parse(sessionStorage.getItem(chave));sessionStorage.removeItem(chave)}catch(x){}
 if(!volta||!partes[volta[0]])return;
 quieto=performance.now()+1500;if(volta[2])link.focus({preventScroll:true});

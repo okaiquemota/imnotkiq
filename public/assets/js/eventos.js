@@ -17,6 +17,7 @@
             endereço do Instagram) e galeria (as fotos da página, só dessa edição).
             Na galeria, foto que já está em FOTOS ou PILOTOS leva só o nome do
             arquivo; as outras levam arquivo, o que aparece, título e carro.
+            capa: a foto do cartão na página inicial, a do computador e a do celular.
             drive: link da pasta, se quiser um botão pra ela na página do evento.
    ================================================================== */
 /* Cada edição de um evento tem o seu nome com o ano, pra não misturar fotos de anos diferentes */
@@ -57,8 +58,17 @@ window.IMNOTKIQ_PILOTOS = [
   ['Valentina Piaz', 'Nissan 370Z', 'valentina-piaz-nissan-370z-aceno', 'Aceno pela janela do carro roxo'],
   ['Vitor Jatoba', 'Toyota Chaser', 'vitor-jatoba-toyota-chaser', 'Toyota vermelho atrás do BMW de Gabriel Pacheco', 'à esquerda']
 ];
+/* Quem mais aparece na foto, além do título dela. Serve pro filtro: a foto entra na busca dos dois. Só com o que já foi confirmado; sem piloto, deixe '' */
+window.IMNOTKIQ_JUNTO = {
+  'juninho-silvia-joao-barion-mustang': [['João Barion', 'Ford Mustang']],
+  'doug-santana-bmw-e46-m3': [['Lucas Hanazono', 'Nissan Silvia S15']],
+  'vitor-jatoba-toyota-chaser': [['Gabriel Pacheco', 'BMW E36']],
+  'hayabusa-bmw-m3-race-100-200': [['', 'BMW M3']]
+};
 window.IMNOTKIQ_EVENTOS = [
-  { nome: 'Race 100-200', ano: 2024, local: 'Franca, SP', pagina: 'race-100-200-2024', tipo: 'Carros e motos', drive: '',
+  /* Sem fotos ainda. Quando chegarem: tirar breve, criar RACE_2025 e preencher como o de 2024, só com fotos de 2025 */
+  { nome: 'Race 100-200', ano: 2025, local: 'Franca, SP', tipo: 'Carros e motos', breve: true },
+  { nome: 'Race 100-200', ano: 2024, local: 'Franca, SP', pagina: 'race-100-200-2024', tipo: 'Carros e motos', drive: '', capa: ['honda-civic-race-100-200', 'kawasaki-ninja-h2-race-100-200'],
     fotos: ['audi-tt-rs-race-100-200', 'kawasaki-ninja-h2-race-100-200', 'ford-mustang-lateral-race-100-200', 'moto-burnout-race-100-200'],
     posts: ['DgofBAbjYes', 'Df6B3-IjhTj', 'Df4kD2Xpcf_'],
     galeria: [['ford-mustang-race-100-200', 'Mustang azul e preto na fumaça, com o céu aberto atrás', 'Ford Mustang', ''],
@@ -77,7 +87,7 @@ window.IMNOTKIQ_EVENTOS = [
       ['bmw-m3-race-100-200', 'BMW M3 branco passando pelo arco da largada', 'BMW M3', ''],
       ['mercedes-cla-race-100-200', 'Mercedes branca na pista, vista de lado', 'Mercedes-AMG CLA 45', ''],
       ['porsche-911-azul-race-100-200', 'Porsche 911 azul entre o público e as bandeiras', 'Porsche 911', '']] },
-  { nome: 'Ultimate Drift', ano: 2026, local: 'Ribeirão Preto, SP', pagina: 'ultimate-drift-2026', tipo: 'Drift', drive: '',
+  { nome: 'Ultimate Drift', ano: 2026, local: 'Ribeirão Preto, SP', pagina: 'ultimate-drift-2026', tipo: 'Drift', drive: '', capa: ['gabriel-pacheco-bmw-e36', 'chevrolet-corvette-ultimate-drift'],
     fotos: ['pedro-sombra-bmw-e36-noite', 'juninho-truck-caminhao-noite', 'gui-castagna-bmw-m2', 'chevrolet-corvette-ultimate-drift'],
     posts: ['De_ypjQG9iX', 'De_xMKVG3s3', 'De_uvYBEVDY', 'De98FOJH6RF', 'De95djhn6On', 'De95Dx6n0Bf', 'Dc-LSI7jrVJ', 'DcviQcDjlqH', 'DcsBF7VjlHK'],
     galeria: [['murilo-sobral-subaru-brz-por-do-sol', 'Subaru roxo à frente na curva, com o céu laranja e a arquibancada cheia', 'Murilo Sobral', 'Subaru BRZ'],

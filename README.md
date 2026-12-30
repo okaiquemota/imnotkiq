@@ -7,11 +7,14 @@ Site do [@imnotkiq](https://www.instagram.com/imnotkiq/), de Kaique Mota, fotóg
 Tudo fica em `public/assets/js/eventos.js`, com as instruções no começo do arquivo:
 
 - **Pilotos** (`PILOTOS`): nome, carro, foto que abre no clique e o que aparece nela. Só entra nome confirmado (porta do carro, marcação ou lista oficial do evento).
-- **Eventos** (`EVENTOS`): uma entrada por edição, nunca juntando anos. Cada uma vira uma página.
+- **Eventos** (`EVENTOS`): uma entrada por edição, nunca juntando anos. Cada uma vira uma página. Evento que ainda não tem foto entra com `breve: true` e aparece como "Fotos em breve", sem página.
+- **Filtro**: usa os nomes e carros das legendas. Foto com mais de um piloto ou carro confirmado vai em `IMNOTKIQ_JUNTO`.
 
-Cada foto tem duas versões com o mesmo nome: a grande em `public/fotos/` e a pequena em `public/fotos/p/`. Foto nova precisa da descrição em inglês em `public/assets/js/ingles.js`; se faltar, o `montar.mjs` avisa.
+Dá pra mandar o link de um piloto ou de um carro só: `/ultimate-drift-2026/?piloto=joao-barion` ou `/ultimate-drift-2026/?carro=bmw`.
 
-As fotos da abertura (`ABRE`) e da página inicial (`MOSAICO`) são escolhidas em `paginas.mjs`, onde também estão os textos em português e inglês. Os `index.html` dentro de `public/` são gerados: não edite direto.
+Cada foto tem até três versões com o mesmo nome: a grande em `public/fotos/`, a pequena em `public/fotos/p/` e um recorte em pé em `public/fotos/e/`, usado na abertura, no "Já fotografei", na grade e no rodapé. Foto nova precisa da descrição em inglês em `public/assets/js/ingles.js`; se faltar, o `montar.mjs` avisa.
+
+As fotos da página inicial são escolhidas em `paginas.mjs`, onde também estão os textos em português e inglês: `ABRE` (espiral da abertura), `GRADE` (grade que arrasta) e `LETREIRO` (nome do rodapé). Com `CARROSSEL = false`, o carrossel sai da página. Os `index.html` dentro de `public/` são gerados: não edite direto.
 
 ## Rodar no computador
 
@@ -30,4 +33,4 @@ npx wrangler@4 deploy
 
 O `enviar-fotos.mjs` manda as fotos novas pro R2 da Cloudflare (`imnotkiq-fotos`) e precisa de `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN`. Rode sempre antes do deploy: sem ele, foto nova dá erro no site.
 
-A fonte é a [Mona Sans](https://github.com/github/mona-sans) (licença OFL).
+A fonte é a [Mona Sans](https://github.com/github/mona-sans) (licença OFL). A rolagem suave no computador usa o [Lenis](https://github.com/darkroomengineering/lenis) (licença MIT).
