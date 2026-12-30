@@ -56,5 +56,10 @@ window.IMNOTKIQ_EN = {
   'Corvette preto visto de frente': 'Black Corvette seen from the front',
   'Civic vermelho queimando pneu na frente do público': 'Red Civic doing a burnout in front of the crowd',
   'Mercedes branca na pista, vista de lado': 'White Mercedes on track, seen from the side',
-  'Porsche 911 azul entre o público e as bandeiras': 'Blue Porsche 911 among the crowd and flags'
+  'Porsche 911 azul entre o público e as bandeiras': 'Blue Porsche 911 among the crowd and flags',
+  'Porsche 911 azul': 'Blue Porsche 911', 'Porsche 911 cinza': 'Grey Porsche 911', 'Porsche 911 preto': 'Black Porsche 911', 'BMW S1000RR vermelha': 'Red BMW S1000RR',
+  'Porsche 911 preto de rodas douradas, com outro azul ao lado': 'Black Porsche 911 with gold wheels, next to a blue one',
+  'Traseira do Lancer vermelho entre os carros': 'Rear of the red Lancer among the cars',
+  'Moto vermelha na fumaça da largada': 'Red motorcycle in the smoke at the start line',
+  'Porsche 911 preto na fila de carros, visto de trás': 'Black Porsche 911 in the line of cars, seen from behind'
 };

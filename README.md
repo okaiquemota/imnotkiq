@@ -7,6 +7,7 @@ Site do [@imnotkiq](https://www.instagram.com/imnotkiq/), de Kaique Mota, fotóg
 Tudo fica em `public/assets/js/eventos.js`, com as instruções no começo do arquivo:
 
 - **Pilotos** (`PILOTOS`): nome, carro, foto que abre no clique e o que aparece nela. Só entra nome confirmado (porta do carro, marcação ou lista oficial do evento).
+- **Carros e motos sem piloto** (`MAQUINAS`): aparecem no "Já fotografei" depois dos pilotos, com o modelo no lugar do nome. `MOTOS_NO_JA_FOTOGRAFEI = false` esconde as motos.
 - **Eventos** (`EVENTOS`): uma entrada por edição, nunca juntando anos. Cada uma vira uma página. Evento que ainda não tem foto entra com `breve: true` e aparece como "Fotos em breve", sem página.
 - **Filtro**: usa os nomes e carros das legendas. Foto com mais de um piloto ou carro confirmado vai em `IMNOTKIQ_JUNTO`.
 

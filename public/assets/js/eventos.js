@@ -11,6 +11,10 @@
             que aparece nela. Com outro piloto na foto, diga no fim o lado.
             A foto é do ULTIMATE_2026; se for de outra edição, ponha-a no fim
             (com '' no lugar do lado, se não houver).
+   MAQUINAS os carros e motos sem piloto confirmado, que vêm depois dos pilotos no
+            "Já fotografei": o nome da faixa, o modelo (o mesmo título da galeria,
+            pro filtro), a foto e o evento. Uma linha por veículo. Pra esconder as
+            motos, troque MOTOS_NO_JA_FOTOGRAFEI para false.
    EVENTOS  uma entrada por edição, e cada uma ganha a sua página (montar.mjs):
             nome, ano, local, pagina (o endereço, sem espaço nem acento), tipo,
             fotos (as quatro pequenas da lista), posts (o código de cada post no
@@ -58,6 +62,29 @@ window.IMNOTKIQ_PILOTOS = [
   ['Valentina Piaz', 'Nissan 370Z', 'valentina-piaz-nissan-370z-aceno', 'Aceno pela janela do carro roxo'],
   ['Vitor Jatoba', 'Toyota Chaser', 'vitor-jatoba-toyota-chaser', 'Toyota vermelho atrás do BMW de Gabriel Pacheco', 'à esquerda']
 ];
+/* Quando o piloto de um destes for confirmado, a linha sai daqui e entra em PILOTOS */
+var MOTOS_NO_JA_FOTOGRAFEI = true;
+window.IMNOTKIQ_MAQUINAS = [
+  ['Audi TT RS', 'Audi TT RS', 'audi-tt-rs-race-100-200', RACE_2024],
+  ['BMW M3', 'BMW M3', 'bmw-m3-race-100-200', RACE_2024],
+  ['Chevrolet Corvette', 'Chevrolet Corvette', 'chevrolet-corvette-race-100-200', RACE_2024],
+  ['Ford Mustang', 'Ford Mustang', 'ford-mustang-race-100-200', RACE_2024],
+  ['Honda Civic', 'Honda Civic', 'honda-civic-race-100-200', RACE_2024],
+  ['Mercedes-AMG CLA 45', 'Mercedes-AMG CLA 45', 'mercedes-cla-race-100-200', RACE_2024],
+  ['Mitsubishi 3000GT', 'Mitsubishi 3000GT', 'mitsubishi-3000gt-race-100-200', RACE_2024],
+  ['Mitsubishi Lancer', 'Mitsubishi Lancer', 'mitsubishi-lancer-race-100-200', RACE_2024],
+  ['Porsche 718 Boxster', 'Porsche 718 Boxster', 'porsche-718-boxster-race-100-200', RACE_2024],
+  ['Porsche 911 azul', 'Porsche 911', 'porsche-911-azul-race-100-200', RACE_2024],
+  ['Porsche 911 cinza', 'Porsche 911', 'porsche-911-race-100-200', RACE_2024],
+  ['Porsche 911 preto', 'Porsche 911', 'porsche-911-preto-race-100-200', RACE_2024],
+  ['Porsche 911 Turbo S', 'Porsche 911 Turbo S', 'porsche-911-turbo-s-race-100-200', RACE_2024]
+].concat(MOTOS_NO_JA_FOTOGRAFEI ? [
+  ['BMW S1000RR', 'BMW S1000RR', 'bmw-s1000rr-race-100-200', RACE_2024],
+  ['BMW S1000RR vermelha', 'BMW S1000RR', 'bmw-s1000rr-vermelha-race-100-200', RACE_2024],
+  ['Honda CB1000R', 'Honda CB1000R', 'honda-cb1000r-race-100-200', RACE_2024],
+  ['Kawasaki Ninja H2', 'Kawasaki Ninja H2', 'kawasaki-ninja-h2-race-100-200', RACE_2024],
+  ['Suzuki Hayabusa', 'Suzuki Hayabusa', 'hayabusa-race-100-200', RACE_2024]
+] : []);
 /* Quem mais aparece na foto, além do título dela. Serve pro filtro: a foto entra na busca dos dois. Só com o que já foi confirmado; sem piloto, deixe '' */
 window.IMNOTKIQ_JUNTO = {
   'juninho-silvia-joao-barion-mustang': [['João Barion', 'Ford Mustang']],
@@ -86,7 +113,11 @@ window.IMNOTKIQ_EVENTOS = [
       ['honda-civic-race-100-200', 'Civic vermelho queimando pneu na frente do público', 'Honda Civic', ''],
       ['bmw-m3-race-100-200', 'BMW M3 branco passando pelo arco da largada', 'BMW M3', ''],
       ['mercedes-cla-race-100-200', 'Mercedes branca na pista, vista de lado', 'Mercedes-AMG CLA 45', ''],
-      ['porsche-911-azul-race-100-200', 'Porsche 911 azul entre o público e as bandeiras', 'Porsche 911', '']] },
+      ['porsche-911-azul-race-100-200', 'Porsche 911 azul entre o público e as bandeiras', 'Porsche 911', ''],
+      ['porsche-911-preto-race-100-200', 'Porsche 911 preto de rodas douradas, com outro azul ao lado', 'Porsche 911', ''],
+      ['mitsubishi-lancer-race-100-200', 'Traseira do Lancer vermelho entre os carros', 'Mitsubishi Lancer', ''],
+      ['bmw-s1000rr-vermelha-race-100-200', 'Moto vermelha na fumaça da largada', 'BMW S1000RR', ''],
+      ['porsche-911-turbo-s-race-100-200', 'Porsche 911 preto na fila de carros, visto de trás', 'Porsche 911 Turbo S', '']] },
   { nome: 'Ultimate Drift', ano: 2026, local: 'Ribeirão Preto, SP', pagina: 'ultimate-drift-2026', tipo: 'Drift', drive: '', capa: ['gabriel-pacheco-bmw-e36', 'chevrolet-corvette-ultimate-drift'],
     fotos: ['pedro-sombra-bmw-e36-noite', 'juninho-truck-caminhao-noite', 'gui-castagna-bmw-m2', 'chevrolet-corvette-ultimate-drift'],
     posts: ['De_ypjQG9iX', 'De_xMKVG3s3', 'De_uvYBEVDY', 'De98FOJH6RF', 'De95djhn6On', 'De95Dx6n0Bf', 'Dc-LSI7jrVJ', 'DcviQcDjlqH', 'DcsBF7VjlHK'],

@@ -111,9 +111,9 @@ svg{fill:none;stroke:currentColor;stroke-width:2}.seta{width:18px;height:18px;fl
 .cracha{--vao:clamp(8px,.7vw,12px);padding:var(--vao);border:1px solid var(--traco);border-radius:calc(var(--r) + var(--vao));background:#000;display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:var(--vao);height:clamp(420px,35vw,680px);margin:0 var(--l)}
 .diz{display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:clamp(22px,2.4vw,46px);border-radius:var(--r);background:#000}.diz>svg{width:clamp(44px,3.6vw,70px);fill:currentColor;stroke:none}
 .frase{max-width:18em;font-size:clamp(26px,3.05vw,62px);font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:1.1;text-wrap:pretty}.frase em{font-style:inherit}.frase i{font-weight:450;font-stretch:100%;letter-spacing:-.03em;color:var(--cinza)}
-.autor{display:flex;align-items:center;gap:14px;line-height:1.3;color:var(--cinza)}.autor img{width:52px;height:52px;border-radius:50%}.autor b{display:block;color:#fff;font-weight:700}
-.retrato{overflow:hidden;border-radius:var(--r)}.retrato>div{height:100%}.retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;scale:1.06;translate:var(--rx,0) var(--ry,0);transition:translate 1.2s var(--curva)}
-@media(max-width:800px){.cracha{display:flex;flex-direction:column;height:auto}.diz{min-height:min(112vw,480px)}.frase{font-size:min(7.4vw,46px)}.retrato{height:min(112vw,540px)}}
+.autor{display:flex;align-items:center;gap:14px;line-height:1.3;color:var(--cinza)}.autor img{width:60px;height:60px;border-radius:50%}.autor b{display:block;color:#fff;font-weight:700}
+.retrato{overflow:hidden;border-radius:var(--r)}.retrato>div{height:100%}.retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 0;scale:1.05;translate:var(--rx,0) var(--ry,0);transition:translate 1.2s var(--curva)}
+@media(max-width:800px){.cracha{display:flex;flex-direction:column;height:auto}.diz{min-height:min(112vw,480px)}.frase{font-size:min(7.4vw,46px)}.retrato{order:-1;height:min(112vw,540px)}}
 
 /* Rodapé: a abertura de novo, menor. O nome inteiro e as fotos girando atrás dele */
 .pe-site{padding:var(--v) var(--l) calc(22px + var(--sb))}
