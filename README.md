@@ -12,9 +12,9 @@ Tudo fica em `public/assets/js/eventos.js`, com as instruções no começo do ar
 
 Dá pra mandar o link de um piloto ou de um carro só: `/ultimate-drift-2026/?piloto=joao-barion` ou `/ultimate-drift-2026/?carro=bmw`.
 
-Cada foto tem até três versões com o mesmo nome: a grande em `public/fotos/`, a pequena em `public/fotos/p/` e um recorte em pé em `public/fotos/e/`, usado na abertura, no "Já fotografei", na grade e no rodapé. Foto nova precisa da descrição em inglês em `public/assets/js/ingles.js`; se faltar, o `montar.mjs` avisa.
+Cada foto tem até três versões com o mesmo nome: a grande em `public/fotos/`, a pequena em `public/fotos/p/` e um recorte em pé em `public/fotos/e/`, usado na abertura e no "Já fotografei". As fotos soltas em volta da frase e do nome no rodapé ficam em `public/fotos/g/`. Foto nova precisa da descrição em inglês em `public/assets/js/ingles.js`; se faltar, o `montar.mjs` avisa.
 
-As fotos da página inicial são escolhidas em `paginas.mjs`, onde também estão os textos em português e inglês: `ABRE` (espiral da abertura), `GRADE` (grade que arrasta) e `LETREIRO` (nome do rodapé). Com `CARROSSEL = false`, o carrossel sai da página. Os `index.html` dentro de `public/` são gerados: não edite direto.
+As fotos da página inicial são escolhidas em `paginas.mjs`, onde também estão os textos em português e inglês: `ABRE` (espiral da abertura), `GALAXIA` (fotos soltas em volta da frase), `ANEL` (anel do rodapé) e `MOSAICO` (carrossel). Com `CARROSSEL = false`, o carrossel sai da página. Os `index.html` dentro de `public/` são gerados: não edite direto.
 
 ## Rodar no computador
 
