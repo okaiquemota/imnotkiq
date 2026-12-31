@@ -40,7 +40,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2}.seta{width:18px;height:18px;fl
 /* Escurece um pouco atrás do nome, do topo e da legenda, pra leitura */
 .espiral:after{content:"";position:absolute;z-index:9999;inset:0;background:linear-gradient(#000b,#0000 18%),linear-gradient(#0000 72%,#000c 93%,#000),linear-gradient(#0000 calc(50% - 14vw),#0006 calc(50% - 5vw),#0006 calc(50% + 5vw),#0000 calc(50% + 14vw))}
 .frente{display:grid;grid-template-rows:1fr auto 1fr;min-height:inherit;padding:0 var(--l) max(clamp(24px,2.4vw,44px),var(--sb) + 14px)}.frente h1{grid-row:2}.legenda{grid-row:3;align-self:end}
-.capa h1 svg{display:block;width:100%;height:auto;fill:var(--claro);stroke:none}.legenda{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:600}
+.capa .lido{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1 svg{display:block;width:100%;height:auto;fill:var(--claro);stroke:none}.legenda{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:600}
 
 /* Já fotografei: uma fila que rola pro lado, até a borda da tela. A faixa aberta mostra a foto inteira; as outras, uma fatia do meio com o nome de lado */
 .faixas{--h:clamp(400px,30vw,600px);--ab:calc(var(--h)*.76);--fe:clamp(104px,8.6vw,176px);--vao:clamp(6px,.5vw,9px);--t:1s cubic-bezier(.4,0,.12,1);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-padding:0 var(--l);scrollbar-width:none;cursor:grab}.faixas::-webkit-scrollbar{display:none}.faixas.pega{cursor:grabbing}.faixas.pega *{pointer-events:none}
