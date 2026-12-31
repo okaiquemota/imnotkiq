@@ -97,7 +97,7 @@ window.IMNOTKIQ_EVENTOS = [
   { nome: 'Race 100-200', ano: 2025, local: 'Franca, SP', tipo: 'Carros e motos', breve: true },
   { nome: 'Race 100-200', ano: 2024, local: 'Franca, SP', pagina: 'race-100-200-2024', tipo: 'Carros e motos', drive: '', capa: ['honda-civic-race-100-200', 'kawasaki-ninja-h2-race-100-200'],
     fotos: ['audi-tt-rs-race-100-200', 'kawasaki-ninja-h2-race-100-200', 'ford-mustang-lateral-race-100-200', 'moto-burnout-race-100-200'],
-    posts: ['DgofBAbjYes', 'Df6B3-IjhTj', 'Df4kD2Xpcf_'],
+    posts: ['DfNNWdKierv', 'Df4kD2Xpcf_', 'DfIvfeWDn9x', 'Df6B3-IjhTj', 'DgofBAbjYes', 'DhjtssojijA'],
     galeria: [['ford-mustang-race-100-200', 'Mustang azul e preto na fumaça, com o céu aberto atrás', 'Ford Mustang', ''],
       'kawasaki-ninja-h2-race-100-200', 'porsche-718-boxster-race-100-200', 'bmw-s1000rr-race-100-200',
       ['audi-tt-rs-race-100-200', 'Audi cinza na largada, com o semáforo atrás', 'Audi TT RS', ''],

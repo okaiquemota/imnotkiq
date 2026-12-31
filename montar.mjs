@@ -34,10 +34,14 @@ export default { async fetch(req, env) {
   if (url.protocol === 'http:') { url.protocol = 'https:'; return Response.redirect(url.href, 301); }
   const certo = p.endsWith('/index.html') ? p.slice(0, -10) : p + '/';
   if (!Object.hasOwn(A, p) && Object.hasOwn(A, certo)) return Response.redirect(url.origin + certo + url.search, 301);
-  const a = Object.hasOwn(A, p) ? A[p] : null;
+  const a = Object.hasOwn(A, p) && !p.endsWith('/404.html') ? A[p] : null;
   const h = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
   if (url.origin !== SITE) h['X-Robots-Tag'] = 'noindex'; // prévia fora do Google
-  if (!a) return new Response('Página não encontrada', { status: 404, headers: { ...h, 'Content-Type': 'text/plain; charset=utf-8' } });
+  if (!a) {
+    // Quem abriu um endereço errado recebe a página 404 do site; foto ou arquivo que falta, só o aviso em texto
+    const tela = (req.headers.get('Accept') || '').includes('text/html') || !/\\.[a-z0-9]+$/i.test(p);
+    return new Response(req.method === 'HEAD' ? null : tela ? A[p.startsWith('/en/') ? '/en/404.html' : '/404.html'][0] : 'Não encontrado', { status: 404, headers: { ...h, 'Content-Type': (tela ? 'text/html' : 'text/plain') + '; charset=utf-8', 'Cache-Control': 'no-store' } });
+  }
   h['Content-Type'] = a[1]; h.ETag = a[2];
   h['Cache-Control'] = !p.startsWith('/fotos/') ? 'public, max-age=0, must-revalidate' : url.searchParams.has('v') ? 'public, max-age=31536000, immutable' : 'public, max-age=86400';
   if ((req.headers.get('If-None-Match') || '').includes(a[2])) return new Response(null, { status: 304, headers: h });
@@ -55,9 +59,9 @@ console.log(n + ' arquivos embutidos, ' + balde.length + ' fotos pro R2 (node en
 // CSS e JavaScript vão dentro da própria página: assim, no minuto em que uma versão nova se espalha,
 // ninguém recebe a página nova com código velho. Em public/ os arquivos continuam separados.
 function junta(f) {
-  const le = c => readFileSync(join(pub, dirname(f), c), 'utf8'), so = t => t.replace(/<\/(?=script|style)/gi, '<\\/');
+  const le = c => readFileSync(c[0] === '/' ? join(pub, c) : join(pub, dirname(f), c), 'utf8'), so = t => t.replace(/<\/(?=script|style)/gi, '<\\/');
   return Buffer.from(readFileSync(join(pub, f), 'utf8')
-    .replace(/<link rel="stylesheet" href="((?:\.\.\/)*assets\/[^"]+)">/g, (_, c) => '<style>' + so(le(c)) + '</style>')
-    .replace(/<script src="((?:\.\.\/)*assets\/[^"]+)"><\/script>/g, (_, c) => '<script>' + so(le(c)) + '</script>'));
+    .replace(/<link rel="stylesheet" href="((?:\/|(?:\.\.\/)*)assets\/[^"]+)">/g, (_, c) => '<style>' + so(le(c)) + '</style>')
+    .replace(/<script src="((?:\/|(?:\.\.\/)*)assets\/[^"]+)"><\/script>/g, (_, c) => '<script>' + so(le(c)) + '</script>'));
 }
 

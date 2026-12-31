@@ -28,6 +28,8 @@ export function paginas(pub, SITE) {
   /* Filtro: quem e o que aparece em cada foto. No Drift o título é o piloto; nos outros, o carro ou a moto. Foto sem identificação fica só em "todas" */
   const marca = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const MAQUINAS = w.IMNOTKIQ_MAQUINAS || [];
+  /* Imagem ao compartilhar o link do evento, feita por previas.mjs. Sem ela, vale a do site */
+  const PREVIA = ev => { const f = 'assets/img/previas/' + ev.pagina + '.jpg'; return existsSync(join(pub, f)) ? f : undefined; };
   const pilotos = new Set(w.IMNOTKIQ_PILOTOS.map(p => p[0]));
   const quem = f => [pilotos.has(f[2]) ? [f[2], f[3]] : ['', ['Burnout', 'Balão'].includes(f[2]) ? '' : f[2]], ...(w.IMNOTKIQ_JUNTO[f[0].slice(6, -5)] || [])];
   for (const k of Object.keys(w.IMNOTKIQ_JUNTO)) if (!existsSync(join(pub, 'fotos', k + '.webp'))) throw new Error('Foto que não existe em JUNTO: ' + k);
@@ -70,23 +72,24 @@ export function paginas(pub, SITE) {
       return `<li data-p="" data-c="${c}" class="faixa"><img src="${r}${v('fotos/e/' + f)}" srcset="${r}${v('fotos/e/' + f)} 440w, ${r}${v('fotos/p/' + f)} 720w" sizes="(max-width:1199px) 200px, 25vw" alt="" width="440" height="550" loading="lazy" draggable="false"><button type="button" aria-expanded="false" aria-controls="pi${i}"><span>${nome}</span>${sinal}</button><div class="ficha-p" id="pi${i}"><b aria-hidden="true">${nome}</b><p>${e(evento).replace(/100-200, /, '<em>100-200</em>, ')}</p><a class="vai" href="${o.ev.pagina}/${so ? '?carro=' + c : ''}${o.i ? '#foto-' + (o.i + 1) : ''}" aria-label="${ver} ${d('de', 'of')} ${nome}"><span class="mais">${ver}${seta}</span></a></div></li>`; };
     const linha = (r, ev) => `<li><a href="${r}${ev.pagina}/"><b>${e(ev.nome).replace(/\S+-\S+/, '<em>$&</em>')}<i>${ev.ano}</i></b><span class="fotinhas">${ev.fotos.map(f => img(ing ? r + '../' : r, 'fotos/' + f + '.webp', '', ' loading="lazy"', 'p')).join('')}</span><span>${e(t(ev.local))}</span><span class="qtd">${ev.lista.length} ${d('fotos', 'photos')}</span>${seta}</a></li>`;
 
-    function pagina({ caminho, titulo, desc, grafo, corpo, js, classe }) {
-      const fundo = (ing ? 1 : 0) + (caminho ? 1 : 0), r = '../'.repeat(fundo), ini = caminho ? '../' : '', url = l => SITE + (l ? '/en/' : '/') + caminho;
-      const outro = ing ? '../'.repeat(fundo) + caminho : ini + 'en/' + caminho;
+    /* erro: a página 404 abre em qualquer endereço, então os caminhos dela começam da raiz */
+    function pagina({ caminho, titulo, desc, grafo, corpo, js, classe, imagem = 'assets/img/previa-9.jpg', erro }) {
+      const fundo = (ing ? 1 : 0) + (caminho ? 1 : 0), r = erro ? '/' : '../'.repeat(fundo), ini = erro ? d('/', '/en/') : caminho ? '../' : '', url = l => SITE + (l ? '/en/' : '/') + caminho;
+      const outro = erro ? d('/en/', '/') : ing ? '../'.repeat(fundo) + caminho : ini + 'en/' + caminho;
       const nav = [['#fotos', d('Fotos', 'Photos')], ['#eventos', d('Eventos', 'Events')], ['#pilotos', d('Já fotografei', 'I’ve photographed')], ['#sobre', d('Sobre', 'About')], ['#contato', d('Parcerias', 'Partnerships')]];
       const h = `<!doctype html>
 <html lang="${d('pt-BR', 'en')}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${e(titulo)}</title>
-<meta name="description" content="${e(desc)}"><meta name="author" content="Kaique Mota"><meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="${url(ing)}"><link rel="alternate" hreflang="pt-BR" href="${url(0)}"><link rel="alternate" hreflang="en" href="${url(1)}"><link rel="alternate" hreflang="x-default" href="${url(0)}">
-<meta property="og:type" content="website"><meta property="og:locale" content="${d('pt_BR', 'en_US')}"><meta property="og:site_name" content="imnotkiq"><meta property="og:title" content="${e(titulo)}"><meta property="og:description" content="${e(desc)}"><meta property="og:url" content="${url(ing)}"><meta property="og:image" content="${SITE}/assets/img/previa-9.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="${e(desc)}"><meta name="author" content="Kaique Mota"><meta name="robots" content="${erro ? 'noindex' : 'index, follow, max-image-preview:large'}">
+${erro ? '' : `<link rel="canonical" href="${url(ing)}"><link rel="alternate" hreflang="pt-BR" href="${url(0)}"><link rel="alternate" hreflang="en" href="${url(1)}"><link rel="alternate" hreflang="x-default" href="${url(0)}">`}
+<meta property="og:type" content="website"><meta property="og:locale" content="${d('pt_BR', 'en_US')}"><meta property="og:site_name" content="imnotkiq"><meta property="og:title" content="${e(titulo)}"><meta property="og:description" content="${e(desc)}"><meta property="og:url" content="${erro ? casa : url(ing)}"><meta property="og:image" content="${SITE}/${v(imagem)}"><meta property="og:image:alt" content="${e(titulo)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <meta name="google-site-verification" content="0J_pFKmxB_79AZOS1FioCrRW-Aj-IqmZiIE4wpVndmI">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="${r}assets/img/estrela-branca.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${r}assets/img/icone-branco-180.png"><link rel="manifest" href="${r}site.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,100..125,400..850;1,100..125,400..600&display=swap">
 <link rel="stylesheet" href="${r}assets/css/site.css"><script>try{if(sessionStorage.getItem('imq-idioma'))document.documentElement.className='troca'}catch(e){}addEventListener('pagereveal',function(e){var h=document.documentElement,v=e.viewTransition,q=document.querySelector('.quadro[data-veio]');if(v&&q){var m=q.firstChild.cloneNode(),p=q.dataset.veio.split('x'),l=q.clientWidth,a=q.clientHeight,k=Math.min(l/p[0],a/p[1]);m.alt='';m.style.cssText='inset:auto;transition:none;view-transition-name:foto;width:'+p[0]*k+'px;height:'+p[1]*k+'px;left:'+(l-p[0]*k)/2+'px;top:'+(a-p[1]*k)/2+'px';q.appendChild(m);q.classList.add('chega');v.finished.then(function(){q.classList.remove('chega');m.remove()})}var n=window.navigation&&navigation.activation,de=n&&n.from&&n.from.url?new URL(n.from.url).pathname:'',pt=function(x){return x.replace(/^\\/en\\//,'/')};if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches||!(h.classList.contains('troca')||de&&de!==location.pathname&&pt(de)===pt(location.pathname)))return;h.classList.add('virou');var t=document.createElement('div');t.className='traco';document.body.appendChild(t);v.finished.then(function(){h.classList.remove('virou');t.remove()})})</script>
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replaceAll('<', '\\u003c')}</script></head>
+${erro ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replaceAll('<', '\\u003c')}</script>`}</head>
 <body class="${classe}">
 <a class="pular" href="#conteudo">${d('Pular para o conteúdo', 'Skip to content')}</a>
 <header class="topo" id="topo"><a class="marca" href="${ini || '#topo'}" aria-label="${d('imnotkiq, início', 'imnotkiq, home')}"${ini ? '' : ` data-foto="${d('imnotkiq, trocar as fotos da abertura', 'imnotkiq, change the opening photos')}"`}>${estrela}</a>
@@ -99,7 +102,7 @@ ${corpo(r, ini)}
 <div class="pe-base"><p>© ${new Date().getFullYear()} Kaique${N}Mota. ${t('Ribeirão Preto, SP').replaceAll(' ', N)}</p><a class="feito" href="https://movcode.com.br/" target="_blank" rel="noopener">${d(`Um site${N}<b>MovCode</b>`, `A${N}<b>MovCode</b>${N}site`)}</a></div></footer>
 <script src="${r}assets/js/lenis.min.js"></script><script src="${r}assets/js/rolagem.js"></script><script src="${r}assets/js/site.js"></script>${js ? `<script src="${r}assets/js/${js}.js"></script>` : ''}<script src="${r}assets/js/idioma.js"></script></body></html>
 `;
-      const dest = join(pub, ing ? 'en' : '', caminho, 'index.html'); mkdirSync(dirname(dest), { recursive: true }); writeFileSync(dest, h);
+      const dest = join(pub, ing ? 'en' : '', caminho, erro ? '404.html' : 'index.html'); mkdirSync(dirname(dest), { recursive: true }); writeFileSync(dest, h);
       return url(ing);
     }
 
@@ -127,13 +130,17 @@ ${CARROSSEL ? `<section id="fotos"><div class="cab"><h2>${d('Fotos', 'Photos')}<
 <section id="contato"><div class="cab"><h2>${d('Parcerias', 'Partnerships')}</h2><p>${d('Quer fotos assim? Me chama no direct.', 'Want photos like these? Send me a DM.')}</p></div><ul class="cartoes">${[['parceria-evento', d('Evento', 'Event'), d(`Cobertura em fotos, do${N}começo ao${N}fim${N}do${N}dia.`, `Photo coverage, from start to${N}finish of${N}the${N}day.`)], ['parceria-piloto', d('Equipe', 'Team'), d(`O piloto e o${N}carro na${N}pista, pra${N}redes e${N}patrocinadores.`, `Driver and car on${N}track, for social${N}media and${N}sponsors.`)], ['parceria-marca', d('Marca', 'Brand'), d(`Seu produto fotografado em${N}uso, na${N}pista.`, `Your product photographed in${N}use, on${N}track.`)]].map((x, i) => oferta(r, x, i)).join('')}</ul></section></div>` });
     sitemap.push([ing, '', []]);
 
+    /* ---------- Página não encontrada: montar.mjs usa em qualquer endereço que não existe ---------- */
+    pagina({ erro: true, caminho: '', classe: 'perdida', titulo: d('Página não encontrada | imnotkiq', 'Page not found | imnotkiq'), desc: d('Esse endereço não existe no site do imnotkiq.', 'This address does not exist on the imnotkiq site.'), grafo: [],
+      corpo: (r, ini) => `<section class="galaxia"><ul aria-hidden="true">${GALAXIA.map(f => solta(r, f)).join('')}</ul><div class="aviso"><h1>${d('Página não encontrada', 'Page not found')}</h1><p>${d(`O${N}link está errado ou a${N}página saiu do${N}ar.`, `The${N}link is wrong or the${N}page is gone.`)}</p><div class="saidas"><a class="bt cheio" href="${ini}">${d('Ir pro início', 'Go to home')}</a><a class="bt" href="${ini}#eventos">${d('Ver eventos', 'See events')}</a></div></div></section>` });
+
     /* ---------- Cada evento ---------- */
     for (const ev of EV) {
       const fotos = ev.lista, local = t(ev.local), desc = d(`${fotos.length} fotos de Kaique Mota no ${ev.titulo}, em ${ev.local}.`, `${fotos.length} photos by Kaique Mota from ${ev.titulo}, in ${local}.`);
       // Lista: cada nome uma vez, em ordem alfabética, e abre a primeira foto
       const nomes = []; fotos.forEach((f, i) => { if (!['Burnout', 'Balão'].includes(f[2]) && !nomes.some(x => x[0] === f[2])) nomes.push([f[2], t(f[3]), i]); }); nomes.sort((a, b) => a[0].localeCompare(b[0], 'pt'));
       const outros = EV.filter(x => x !== ev);
-      pagina({ caminho: ev.pagina + '/', classe: 'evento', titulo: ev.titulo + ' | imnotkiq', desc, js: 'evento',
+      pagina({ caminho: ev.pagina + '/', classe: 'evento', titulo: ev.titulo + ' | imnotkiq', desc, js: 'evento', imagem: PREVIA(ev),
         grafo: [{ '@type': 'ImageGallery', name: ev.titulo, url: casa + ev.pagina + '/', inLanguage: d('pt-BR', 'en'), description: desc, author: pessoa, isPartOf: { '@id': SITE + '/#site' }, contentLocation: { '@type': 'City', name: local }, image: fotos.map(f => imagem(f, ev.titulo)) }],
         corpo: (r, ini) => `<section class="obra"><div class="cabeca"><a class="volta" href="${ini}#eventos">${esq}${d('Todos os eventos', 'All events')}</a><h1>${e(ev.nome).replace(/\S+-\S+/, '<em>$&</em>')} <span>${ev.ano}</span></h1></div>
 <div class="palanque" role="group" aria-label="${d('Fotos', 'Photos')}"><div class="quadro" data-de="${d('de', 'of')}" style="--ar:${tam(fotos[0][0])[0] / tam(fotos[0][0])[1]}">${img(r, fotos[0][0], alt(fotos[0]), ' fetchpriority="high"')}</div><script>try{var f=sessionStorage.getItem('imq-foto');sessionStorage.removeItem('imq-foto');if(f&&(f=JSON.parse(f)).para===location.pathname+location.hash){var q=document.querySelector('.quadro');q.dataset.veio=f.tam;q.firstChild.src=f.src;q.firstChild.alt=f.alt}}catch(e){}</script>

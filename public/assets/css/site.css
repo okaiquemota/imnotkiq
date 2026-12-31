@@ -68,6 +68,9 @@ svg{fill:none;stroke:currentColor;stroke-width:2}.seta{width:18px;height:18px;fl
 .galaxia ul:after{content:"";position:absolute;z-index:999;inset:0;background:radial-gradient(38vw 15vw,#0009 30%,#0000)}
 .galaxia p{font-size:clamp(44px,6.6vw,140px);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.04em;line-height:.92}.galaxia p span{display:block;width:max-content}.galaxia p span:nth-child(2){margin-left:1.1em}
 @media(max-width:800px){.galaxia ul:after{background:radial-gradient(70vw 32vw,#0009 40%,#0000)}.galaxia{height:max(88svh,460px)}.galaxia p{font-size:min(9.4vw,64px)}.galaxia p span:nth-child(2){margin-left:0}}
+/* Página não encontrada: as fotos soltas em volta do aviso */
+.perdida .galaxia{height:100svh;min-height:480px;margin:0}.aviso{padding:0 var(--l);text-align:center}.aviso h1{font-size:clamp(34px,5.2vw,108px);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.04em;line-height:.94;max-width:9em;margin:auto;text-wrap:balance}.galaxia .aviso p{margin:clamp(16px,1.6vw,28px) 0;font-size:clamp(16px,1.15vw,22px);font-weight:500;font-stretch:100%;text-transform:none;letter-spacing:0;line-height:1.4}.saidas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.saidas .bt:not(.cheio){background-color:#000}
+.perdida .galaxia ul:after{background:radial-gradient(44vw 24vw,#000c 30%,#0000)}@media(max-width:800px){.perdida .galaxia ul:after{background:radial-gradient(96vw 72vw,#000c 40%,#0000)}}
 
 /* Fotos: carrossel em curva. A do centro fica reta e grande, as dos lados viram pra dentro. Sem JavaScript, é uma fila que rola pro lado */
 .mosaico{--w:clamp(19vw,min(32vw,50svh),600px);display:flex;gap:calc(var(--w)*.05);padding:0 calc(50% - var(--w)/2);overflow-x:auto;scroll-snap-type:x mandatory}.mosaico li{flex:none;width:var(--w);scroll-snap-align:center}

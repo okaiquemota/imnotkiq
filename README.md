@@ -34,4 +34,6 @@ npx wrangler@4 deploy
 
 O `enviar-fotos.mjs` manda as fotos novas pro R2 da Cloudflare (`imnotkiq-fotos`) e precisa de `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN`. Rode sempre antes do deploy: sem ele, foto nova dá erro no site.
 
+O `previas.mjs` (Playwright) refaz a imagem que aparece ao compartilhar cada evento, em `public/assets/img/previas/`. Só precisa rodar quando mudar essas fotos ou entrar evento novo. A página de erro (404) sai do `montar.mjs`, junto com as outras.
+
 A fonte é a [Mona Sans](https://github.com/github/mona-sans) (licença OFL). A rolagem suave no computador usa o [Lenis](https://github.com/darkroomengineering/lenis) (licença MIT).
