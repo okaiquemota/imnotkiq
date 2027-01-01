@@ -41,6 +41,8 @@ export function paginas(pub, SITE) {
   const EMAIL = 'contato@imnotkiq.com.br', insta = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.9 7.1h.01"/></svg>', carta = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>';
   const sinal = '<svg class="sinal" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 14v12M14 20h12"/></svg>';
   const seta = '<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>', esq = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>', dir = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>';
+  /* Página com os termos de uso das fotos: é pra ela que o campo license de cada foto aponta, no Google */
+  const USO = 'uso-das-fotos/';
   const sitemap = [];
 
   for (const ing of [false, true]) {
@@ -51,7 +53,7 @@ export function paginas(pub, SITE) {
     const pessoa = { '@type': 'Person', '@id': SITE + '/#kaique', name: 'Kaique Mota', alternateName: 'imnotkiq', jobTitle: d('Fotógrafo automotivo', 'Automotive photographer'), email: EMAIL, url: casa, image: SITE + '/fotos/kaique-mota.webp', sameAs: ['https://www.instagram.com/imnotkiq/'], homeLocation: { '@type': 'City', name: t('Ribeirão Preto, SP') } };
     /* A foto que a busca do Google deve mostrar ao lado do resultado: sem texto e boa cortada em quadrado */
     const busca = f => { const o = onde('fotos/' + f + '.webp'); return imagem(o.f, o.ev.titulo); };
-    const imagem = (f, nome) => ({ '@type': 'ImageObject', contentUrl: SITE + '/' + f[0], name: [f[2], t(f[3]), nome].filter(Boolean).join(', '), caption: t(f[1]), creator: { '@type': 'Person', name: 'Kaique Mota' }, creditText: 'Kaique Mota (@imnotkiq)', copyrightNotice: '© Kaique Mota', acquireLicensePage: casa + '#contato' });
+    const imagem = (f, nome) => ({ '@type': 'ImageObject', contentUrl: SITE + '/' + f[0], name: [f[2], t(f[3]), nome].filter(Boolean).join(', '), caption: t(f[1]), creator: { '@type': 'Person', name: 'Kaique Mota' }, creditText: 'Kaique Mota (@imnotkiq)', copyrightNotice: '© Kaique Mota', license: casa + USO, acquireLicensePage: casa + '#contato' });
     /* Página inicial: um cartão por evento. O primeiro já nasce aberto */
     const cartao = (r, ev, i) => { const [a, b] = (ev.capa || []).map(x => 'fotos/' + x + '.webp'); return `<li class="cartao${i ? '' : ' aberto'}${ev.breve ? ' breve' : ''}">${ev.breve ? estrela : `<picture><source media="(max-width:800px)" srcset="${r}${v(b)}">${img(r, a, '', ' loading="lazy"', '80vw')}</picture>`}<div class="dentro"><h3><button type="button" aria-expanded="${!i}" aria-controls="ev${i}"><span>${e(ev.nome).replace(/\S+-\S+/, '<em>$&</em>')} <i>${ev.ano}</i></span></button></h3><div class="info" id="ev${i}"><div><p>${[t(ev.local), t(ev.tipo), ev.breve ? d('Fotos em breve', 'Photos coming soon') : ev.lista.length + ' ' + d('fotos', 'photos')].map(x => `<em>${e(x)}</em>`).join(' ')}</p>${ev.breve ? '' : `<a class="vai" href="${ev.pagina}/"><span class="bt cheio">${d('Ver fotos', 'See photos')}${seta}</span></a>`}</div></div></div>${sinal}</li>`; };
     /* Os dois seletores do filtro. lista: os pares [piloto, carro] de cada foto ou faixa. Marca com mais de um modelo ganha uma opção pra marca toda */
@@ -79,7 +81,7 @@ export function paginas(pub, SITE) {
     function pagina({ caminho, titulo, desc, grafo, corpo, js, classe, imagem = 'assets/img/previa-9.jpg', erro }) {
       const fundo = (ing ? 1 : 0) + (caminho ? 1 : 0), r = erro ? '/' : '../'.repeat(fundo), ini = erro ? d('/', '/en/') : caminho ? '../' : '', url = l => SITE + (l ? '/en/' : '/') + caminho;
       const outro = erro ? d('/en/', '/') : ing ? '../'.repeat(fundo) + caminho : ini + 'en/' + caminho;
-      const nav = [['#fotos', d('Fotos', 'Photos')], ['#eventos', d('Eventos', 'Events')], ['#pilotos', d('Já fotografei', 'I’ve photographed')], ['#sobre', d('Sobre', 'About')], ['#contato', d('Parcerias', 'Partnerships')]];
+      const nav = [['#fotos', d('Fotos', 'Photos')], ['#eventos', d('Eventos', 'Events')], ['#pilotos', d('Já fotografei', 'I’ve photographed')], ['#sobre', d('Sobre', 'About')], ['#contato', d('Parcerias', 'Partnerships')], [USO, d('Uso das fotos', 'Photo use')]];
       const h = `<!doctype html>
 <html lang="${d('pt-BR', 'en')}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -101,7 +103,7 @@ ${erro ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context':
 ${corpo(r, ini)}
 </main>
 <footer class="pe-site"><a class="letreiro" href="#topo" aria-label="${d('imnotkiq, voltar ao topo', 'imnotkiq, back to top')}"><ul class="anel" aria-hidden="true">${ANEL.map(f => solta(r, 'r-' + f)).join('')}</ul><svg viewBox="0 -739 5571 749" aria-hidden="true"><path d="${NOME}"/></svg></a>
-<div class="pe-links"><nav aria-label="${d('Rodapé', 'Footer')}"><ul>${nav.map(([a, b]) => `<li><a href="${ini}${a}">${b}</a></li>`).join('')}</ul></nav><!--email_off--><ul class="redes"><li><a class="bt" href="https://www.instagram.com/imnotkiq/" target="_blank" rel="noopener" aria-label="Instagram, @imnotkiq" title="@imnotkiq">${insta}</a></li><li><a class="bt" href="mailto:${EMAIL}" aria-label="${d('E-mail', 'Email')}, ${EMAIL}" title="${EMAIL}">${carta}</a></li></ul><!--/email_off--></div>
+<div class="pe-links"><nav aria-label="${d('Rodapé', 'Footer')}"><ul>${nav.map(([a, b]) => `<li><a href="${a === USO && caminho === USO ? '#topo' : ini + a}">${b}</a></li>`).join('')}</ul></nav><!--email_off--><ul class="redes"><li><a class="bt" href="https://www.instagram.com/imnotkiq/" target="_blank" rel="noopener" aria-label="Instagram, @imnotkiq" title="@imnotkiq">${insta}</a></li><li><a class="bt" href="mailto:${EMAIL}" aria-label="${d('E-mail', 'Email')}, ${EMAIL}" title="${EMAIL}">${carta}</a></li></ul><!--/email_off--></div>
 <div class="pe-base"><p><span>© ${new Date().getFullYear()} Kaique${N}Mota.</span> <span>${t('Ribeirão Preto, SP').replaceAll(' ', N)}</span></p><a class="feito" href="https://movcode.com.br/" target="_blank" rel="noopener">${d(`Um site${N}<b>MovCode</b>`, `A${N}<b>MovCode</b>${N}site`)}</a></div></footer>
 <script src="${r}assets/js/lenis.min.js"></script><script src="${r}assets/js/rolagem.js"></script><script src="${r}assets/js/site.js"></script>${js ? `<script src="${r}assets/js/${js}.js"></script>` : ''}<script src="${r}assets/js/idioma.js"></script></body></html>
 `;
@@ -137,6 +139,12 @@ ${CARROSSEL ? `<section id="fotos"><div class="cab"><h2>${d('Fotos', 'Photos')}<
     /* ---------- Página não encontrada: montar.mjs usa em qualquer endereço que não existe ---------- */
     pagina({ erro: true, caminho: '', classe: 'perdida', titulo: d('Página não encontrada | imnotkiq', 'Page not found | imnotkiq'), desc: d('Esse endereço não existe no site do imnotkiq.', 'This address does not exist on the imnotkiq site.'), grafo: [],
       corpo: (r, ini) => `<section class="galaxia"><ul aria-hidden="true">${GALAXIA.map(f => solta(r, f)).join('')}</ul><div class="aviso"><h1>${d('Página não encontrada', 'Page not found')}</h1><p>${d(`O${N}link está errado ou a${N}página saiu do${N}ar.`, `The${N}link is wrong or the${N}page is gone.`)}</p><div class="saidas"><a class="bt cheio" href="${ini}">${d('Ir pro início', 'Go to home')}</a><a class="bt" href="${ini}#eventos">${d('Ver eventos', 'See events')}</a></div></div></section>` });
+
+    /* ---------- Uso das fotos ---------- */
+    pagina({ caminho: USO, classe: 'uso', titulo: d('Uso das fotos | imnotkiq', 'Photo use | imnotkiq'), desc: d('Quem pode usar as fotos de Kaique Mota (@imnotkiq) e como pedir autorização.', 'Who can use the photos by Kaique Mota (@imnotkiq) and how to ask for permission.'),
+      grafo: [{ '@type': 'WebPage', '@id': casa + USO + '#pagina', url: casa + USO, name: d('Uso das fotos', 'Photo use'), inLanguage: d('pt-BR', 'en'), isPartOf: { '@id': SITE + '/#site' }, about: pessoa }],
+      corpo: (r, ini) => `<section><div class="cab"><h1>${d('Uso das fotos', 'Photo use')}</h1></div><div class="cracha"><div class="diz">${estrela}<div class="frase"><p>${d(`As fotos deste site são de${N}Kaique${N}Mota.`, `The photos on this site are by${N}Kaique${N}Mota.`)}</p><p>${d(`Você aparece na${N}foto? Pode postar nas${N}suas redes, marcando${N}@imnotkiq.`, `Are you in the${N}photo? You can post it on${N}your social media, tagging${N}@imnotkiq.`)}</p><p>${d(`Propaganda, venda ou uso por${N}marca e${N}equipe: só com autorização por${N}escrito.`, `Advertising, sales or use by a${N}brand or${N}team: only with written${N}permission.`)}</p></div><div class="saidas"><a class="bt cheio" href="https://ig.me/m/imnotkiq" target="_blank" rel="noopener">${d('Pedir no direct', 'Ask by DM')}${seta}</a><!--email_off--><a class="email" href="mailto:${EMAIL}">${EMAIL}</a><!--/email_off--></div></div><div class="retrato"><div>${(o => img(r, o.f[0], alt(o.f), '', '(max-width:800px) 92vw, 36vw'))(onde('fotos/lucas-hanazono-silvia-s15-noite.webp'))}</div></div></div></section>` });
+    sitemap.push([ing, USO, []]);
 
     /* ---------- Cada evento ---------- */
     for (const ev of EV) {

@@ -234,3 +234,8 @@ a,button{-webkit-tap-highlight-color:transparent}:is(a,button):not(.bt,.setas bu
 @media(max-height:520px) and (orientation:landscape){.painel{padding:6px 0;flex-wrap:nowrap}.painel .credito{flex-basis:auto}.filtro{width:auto}.filtro select{min-height:36px}.quadro{height:auto}}
 /* Lenis */
 html.lenis{height:auto;scroll-behavior:auto}
+
+/* Uso das fotos: o cartão do Sobre, com mais texto */
+.uso .cab{padding-top:calc(var(--th) + clamp(20px,3vw,56px))}.uso .cab h1{font-size:clamp(32px,3.6vw,76px)}.uso .cracha{height:auto;min-height:clamp(420px,35vw,680px)}.uso .retrato{position:relative}.uso .retrato>div{position:absolute;inset:0}.uso .retrato img{object-position:50% 100%}.uso .saidas{justify-content:flex-start;align-items:center;gap:12px 24px}.uso .email{margin:0}
+.uso .frase{max-width:25em;font-size:clamp(20px,1.9vw,38px);font-weight:450;font-stretch:100%;letter-spacing:-.025em;line-height:1.25;color:var(--cinza)}.uso .frase p+p{margin-top:.7em}.uso .frase p:first-child{color:var(--claro);font-size:1.25em;font-weight:750;font-stretch:112%;line-height:1.1}
+@media(max-width:800px){.uso .diz{min-height:0}.uso .frase,.uso .frase:lang(en){font-size:clamp(18px,5.4vw,28px)}.uso .frase p{text-wrap:pretty}}
