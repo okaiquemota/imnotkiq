@@ -127,9 +127,9 @@ if(!calmo&&'onpagereveal' in window){[].forEach.call(document.querySelectorAll('
   addEventListener('pageshow',function(){[].forEach.call(document.querySelectorAll('.mosaico img'),function(m){m.style.viewTransitionName=''})})}
 /* "Voltar ao topo": o topo é fixo na tela, então o caminho é até o zero */
 document.addEventListener('click',function(e){var l=e.target.closest('a[href="#topo"]');if(!l||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();e.stopPropagation();if(window.IMQ)IMQ.vai(0);else scrollTo({top:0,behavior:calmo?'instant':'smooth'})});
-/* Foto que não carregou é pedida de novo até três vezes; texto não é copiado */
+/* Foto que não carregou é pedida de novo até três vezes; texto não é copiado, só o e-mail */
 addEventListener('error',function(e){var m=e.target,k;if(m.tagName!=='IMG'||(k=(+m.dataset.vez||0)+1)>3)return;m.dataset.vez=k;setTimeout(function(){m.removeAttribute('srcset');m.src=m.src.replace(/&vez=.*/,'')+(m.src.indexOf('?')<0?'?':'&')+'vez='+k},500*k)},true);
-['copy','cut'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()})});
+['copy','cut'].forEach(function(t){document.addEventListener(t,function(e){var s=String(getSelection()).trim();if(!s||s.indexOf('@')<0||s.length>40)e.preventDefault()})});
 /* Toque no celular: o mesmo efeito do mouse, e dura um instante depois que o dedo sai. Rolar a página cancela */
 var dedo=null,solta=function(t){var d=dedo;dedo=null;if(d)setTimeout(function(){d.classList.remove('toque')},t)};
 document.addEventListener('touchstart',function(e){solta(0);dedo=e.target.closest('a,button');if(dedo)dedo.classList.add('toque')},{passive:true});

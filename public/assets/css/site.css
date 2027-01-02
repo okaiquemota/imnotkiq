@@ -40,7 +40,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2}.seta{width:18px;height:18px;fl
 /* Escurece um pouco atrás do nome, do topo e da legenda, pra leitura */
 .espiral:after{content:"";position:absolute;z-index:9999;inset:0;background:linear-gradient(#000b,#0000 18%),linear-gradient(#0000 72%,#000c 93%,#000),linear-gradient(#0000 calc(50% - 14vw),#0006 calc(50% - 5vw),#0006 calc(50% + 5vw),#0000 calc(50% + 14vw))}
 .frente{display:grid;grid-template-rows:1fr auto 1fr;min-height:inherit;padding:0 var(--l) max(clamp(24px,2.4vw,44px),var(--sb) + 14px)}.frente h1{grid-row:2}.legenda{grid-row:3;align-self:end}
-.capa h1 svg{display:block;width:100%;height:auto;fill:var(--claro);stroke:none}.legenda{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:600}
+.capa .lido{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1 svg{display:block;width:100%;height:auto;fill:var(--claro);stroke:none}.legenda{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:600}
 
 /* Já fotografei: uma fila que rola pro lado, até a borda da tela. A faixa aberta mostra a foto inteira; as outras, uma fatia do meio com o nome de lado */
 .faixas{--h:clamp(400px,30vw,600px);--ab:calc(var(--h)*.76);--fe:clamp(104px,8.6vw,176px);--vao:clamp(6px,.5vw,9px);--t:1s cubic-bezier(.4,0,.12,1);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-padding:0 var(--l);scrollbar-width:none;cursor:grab}.faixas::-webkit-scrollbar{display:none}.faixas.pega{cursor:grabbing}.faixas.pega *{pointer-events:none}
@@ -113,18 +114,19 @@ svg{fill:none;stroke:currentColor;stroke-width:2}.seta{width:18px;height:18px;fl
 /* Sobre: um cartão com dois painéis, o texto e a foto, na mesma altura e nos mesmos cantos dos cartões de evento */
 .cracha{--vao:clamp(8px,.7vw,12px);padding:var(--vao);border:1px solid var(--traco);border-radius:calc(var(--r) + var(--vao));background:#000;display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:var(--vao);height:clamp(420px,35vw,680px);margin:0 var(--l)}
 .diz{display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:clamp(22px,2.4vw,46px);border-radius:var(--r);background:#000}.diz>svg{width:clamp(44px,3.6vw,70px);fill:currentColor;stroke:none}
-.frase{max-width:18em;font-size:clamp(26px,3.05vw,62px);font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:1.1;text-wrap:pretty}.frase em{font-style:inherit}.frase i{font-weight:450;font-stretch:100%;letter-spacing:-.03em;color:var(--cinza)}
+.frase{max-width:18em;font-size:clamp(26px,3.05vw,62px);font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:1.1;text-wrap:pretty}.frase em{font-style:inherit}.frase>*{display:block;text-wrap:balance}.frase i{font-weight:450;font-stretch:100%;letter-spacing:-.03em;color:var(--cinza)}
 .autor{display:flex;align-items:center;gap:14px;line-height:1.3;color:var(--cinza)}.autor img{width:60px;height:60px;border-radius:50%}.autor b{display:block;color:#fff;font-weight:700}
 .retrato{overflow:hidden;border-radius:var(--r)}.retrato>div{height:100%}.retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 0;scale:1.05;translate:var(--rx,0) var(--ry,0);transition:translate 1.2s var(--curva)}
-@media(max-width:800px){.cracha{display:flex;flex-direction:column;height:auto}.diz{min-height:min(112vw,480px)}.frase{font-size:min(7.4vw,46px)}.retrato{order:-1;height:min(112vw,540px)}}
+@media(max-width:800px){.cracha{display:flex;flex-direction:column;height:auto}.diz{min-height:min(112vw,480px)}.diz{container-type:inline-size}.frase{font-size:min(100cqi/10.8,46px)}.frase:lang(en){font-size:min(100cqi/13,46px)}.retrato{order:-1;height:min(112vw,540px)}}
 
 /* Rodapé: a abertura de novo, menor. O nome inteiro e as fotos girando atrás dele */
 .pe-site{padding:var(--v) var(--l) calc(22px + var(--sb))}
 .letreiro{display:grid;place-items:center;position:relative;height:clamp(230px,27vw,620px);isolation:isolate}.letreiro>svg{display:block;width:100%;height:auto;fill:var(--claro);stroke:none}.pe-site .letreiro{background:none}.letreiro:is(:active,.toque){opacity:1}
 .anel{position:absolute;z-index:-1;inset:0;perspective:var(--p,1800px)}.anel li{position:absolute;left:50%;top:50%;width:var(--c,150px);height:calc(var(--c,150px)*1.25);margin:calc(var(--c,150px)*-.625) 0 0 calc(var(--c,150px)/-2);opacity:0;will-change:transform,opacity}.anel img{width:100%;height:100%;object-fit:cover;border-radius:clamp(8px,.8vw,14px);background:#141414}
-.pe-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 40px;margin-top:clamp(20px,3vw,54px)}.pe-links ul{display:flex;flex-wrap:wrap;gap:0 clamp(20px,2vw,38px)}.pe-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.pe-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 30px}.pe-base p{color:var(--cinza)}
-@media(max-width:800px){.letreiro{height:58vw}.pe-links{display:block;margin-top:22px}.pe-links ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 12px}.pe-links>ul{display:flex;justify-content:flex-start;gap:0 26px}}
+.pe-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 40px;margin-top:clamp(20px,3vw,54px)}.pe-links ul{display:flex;flex-wrap:wrap;gap:0 clamp(20px,2vw,38px)}.pe-links a{display:inline-flex;align-items:center;white-space:nowrap;min-height:44px;font-weight:600}.pe-links .redes{gap:12px}.pe-links .redes a{width:52px;height:52px;padding:0}.redes svg{width:22px;height:22px}
+.cab p span{display:block}.email{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:var(--claro);font-weight:600;text-decoration:underline;text-decoration-color:var(--borda);text-underline-offset:.35em;-webkit-user-select:text;user-select:text;transition:text-decoration-color .3s}.email:hover{text-decoration-color:currentColor}
+.pe-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 30px}.pe-base p{color:var(--cinza)}.pe-base p span{white-space:nowrap}
+@media(max-width:800px){.letreiro{height:58vw}.pe-links{flex-wrap:nowrap;align-items:flex-start;gap:12px;margin-top:26px}.pe-links nav ul{display:block}.pe-links .redes{flex-wrap:nowrap;margin-top:-4px}.pe-base{gap:0 12px;align-items:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--traco)}.pe-base p span{display:block}.pe-base .feito{min-height:0;padding:12px 0 0}.pe-base :is(p,.feito){line-height:1.4}}
 
 /* Página de evento: ficha à esquerda, foto grande e miniaturas à direita */
 .obra{display:grid;grid-template:auto 1fr/clamp(230px,18vw,350px) minmax(0,1fr);gap:0 clamp(28px,3vw,64px);padding:calc(var(--th) + 8px) var(--l) 0}.cabeca,.pe{grid-column:1}.palanque{grid-column:2;grid-row:1/3}
@@ -202,7 +204,7 @@ a,button{-webkit-tap-highlight-color:transparent}:is(a,button):not(.bt,.setas bu
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.lista a:hover b{translate:14px}.lista a:hover .fotinhas img{translate:0 -6px}.fita a:hover img{scale:1.08}
 :is(.bt,.mais,.lista a):hover .seta path{animation:seta .7s var(--curva)}#eant:hover svg,.volta:hover svg{translate:-3px}#eprox:hover svg{translate:3px}
 .marca:hover:before,.marca:hover svg{rotate:-24deg}}
-.pe-site a.feito{background:none}
+.pe-site a:is(.feito,.bt){background:none}.pe-site a.bt:is(:active,.toque){color:#000}@media(hover:hover){.pe-site a.bt:hover{color:#000}}
 /* Mouse: um ponto que vem atrás da seta do computador, cresce nos links, vira "ver" nas fotos e some nos botões */
 .mira{position:fixed;z-index:20;left:0;top:0;width:64px;height:64px;margin:-32px;pointer-events:none;mix-blend-mode:difference}.mira i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;color:#000;scale:0;transition:scale .5s var(--curva)}
 .mira svg{width:24px;opacity:0;transition:opacity .25s}.mira.on i{scale:.14}.mira.on.elo i{scale:.5}.mira.on.foto{mix-blend-mode:normal}.mira.on.foto i{scale:1}.mira.foto svg{opacity:1}.mira.on.some i{scale:0}.mira.on.aperta i{scale:.36}.mira.on.foto.aperta i{scale:.85}.mira.on.some.aperta i{scale:0}
