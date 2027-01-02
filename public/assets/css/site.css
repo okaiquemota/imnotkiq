@@ -126,7 +126,7 @@ h1 svg{display:block;width:100%;height:auto;fill:var(--claro);stroke:none}.legen
 .pe-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 40px;margin-top:clamp(20px,3vw,54px)}.pe-links ul{display:flex;flex-wrap:wrap;gap:0 clamp(20px,2vw,38px)}.pe-links a{display:inline-flex;align-items:center;white-space:nowrap;min-height:44px;font-weight:600}.pe-links .redes{gap:12px}.pe-links .redes a{width:52px;height:52px;padding:0}.redes svg{width:22px;height:22px}
 .cab p span{display:block}.email{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:var(--claro);font-weight:600;text-decoration:underline;text-decoration-color:var(--borda);text-underline-offset:.35em;-webkit-user-select:text;user-select:text;transition:text-decoration-color .3s}.email:hover{text-decoration-color:currentColor}
 .pe-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 30px}.pe-base p{color:var(--cinza)}.pe-base p span{white-space:nowrap}
-@media(max-width:800px){.letreiro{height:58vw}.pe-links{flex-wrap:nowrap;align-items:flex-start;gap:12px;margin-top:26px}.pe-links nav ul{display:block}.pe-links .redes{flex-wrap:nowrap;margin-top:-4px}.pe-base{gap:0 12px;align-items:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--traco)}.pe-base p span{display:block}.pe-base .feito{min-height:0;padding:12px 0 0}.pe-base :is(p,.feito){line-height:1.4}}
+@media(max-width:800px){.letreiro{height:58vw}.pe-links{flex-wrap:nowrap;align-items:flex-start;gap:12px;margin-top:26px}.pe-links nav ul{display:block}.pe-links .redes{flex-wrap:nowrap;margin-top:-4px}.pe-base{gap:0 12px;align-items:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--traco)}.pe-base p span{display:block}.pe-base .feito{min-height:0;padding:12px 0 0}.pe-base :is(p,.feito){font-size:calc(var(--u)*.8125);line-height:1.5}}
 
 /* Página de evento: ficha à esquerda, foto grande e miniaturas à direita */
 .obra{display:grid;grid-template:auto 1fr/clamp(230px,18vw,350px) minmax(0,1fr);gap:0 clamp(28px,3vw,64px);padding:calc(var(--th) + 8px) var(--l) 0}.cabeca,.pe{grid-column:1}.palanque{grid-column:2;grid-row:1/3}
@@ -234,3 +234,8 @@ a,button{-webkit-tap-highlight-color:transparent}:is(a,button):not(.bt,.setas bu
 @media(max-height:520px) and (orientation:landscape){.painel{padding:6px 0;flex-wrap:nowrap}.painel .credito{flex-basis:auto}.filtro{width:auto}.filtro select{min-height:36px}.quadro{height:auto}}
 /* Lenis */
 html.lenis{height:auto;scroll-behavior:auto}
+
+/* Uso das fotos: o cartão do Sobre, com mais texto */
+.uso .cab{padding-top:calc(var(--th) + clamp(20px,3vw,56px))}.uso .cab h1{font-size:clamp(32px,3.6vw,76px)}.uso .cracha{height:auto;min-height:clamp(420px,35vw,680px)}.uso .retrato{position:relative}.uso .retrato>div{position:absolute;inset:0}.uso .retrato img{object-position:50% 100%}.uso .saidas{justify-content:flex-start;align-items:center;gap:12px 24px}.uso .email{margin:0}
+.uso .frase{max-width:25em;font-size:clamp(20px,1.9vw,38px);font-weight:450;font-stretch:100%;letter-spacing:-.025em;line-height:1.25;color:var(--cinza)}.uso .frase p+p{margin-top:.7em}.uso .frase p:first-child{color:var(--claro);font-size:1.25em;font-weight:750;font-stretch:112%;line-height:1.1}
+@media(max-width:800px){.uso .diz{min-height:0}.uso .frase,.uso .frase:lang(en){font-size:clamp(18px,5.4vw,28px)}.uso .frase p{text-wrap:pretty}}
